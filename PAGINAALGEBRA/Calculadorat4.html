@@ -1,0 +1,1104 @@
+
+<!-- ============================================
+     CALCULADORA DE MATRICES
+     ALGEBRA PARA TODOS - TEMA 4
+     ============================================ -->
+
+<section class="bloque" id="calculadora-matrices">
+  <div class="contenedor">
+
+    <div class="titulo-bloque">
+      <span class="num-bloque">6</span>
+      <h2>Calculadora de matrices</h2>
+    </div>
+
+    <p class="texto-intro">
+      Realiza operaciones matriciales y observa el procedimiento
+      paso a paso. Puedes utilizar números enteros, decimales
+      o fracciones.
+    </p>
+
+    <div class="calc-matrices">
+
+      <!-- ENCABEZADO -->
+      <div class="calc-header">
+        <span class="calc-etiqueta">HERRAMIENTA INTERACTIVA</span>
+        <h3>Operaciones con matrices</h3>
+        <p>Selecciona un método e introduce los valores.</p>
+      </div>
+
+      <!-- SELECCIÓN DE OPERACIÓN -->
+      <div class="calc-config">
+
+        <div class="calc-campo">
+          <label for="opMatriz">Selecciona una operación</label>
+          <select id="opMatriz">
+            <option value="suma">1. Suma de matrices</option>
+            <option value="resta">2. Resta de matrices</option>
+            <option value="producto">3. Multiplicación</option>
+            <option value="transpuesta">4. Matriz transpuesta</option>
+            <option value="inversa">5. Matriz inversa (Gauss-Jordan)</option>
+            <option value="lu">6. Factorización LU</option>
+          </select>
+        </div>
+
+        <div class="calc-dimensiones">
+
+          <div class="calc-campo">
+            <label>Filas de A</label>
+            <input type="number" id="filasA" min="1" max="8" value="2">
+          </div>
+
+          <div class="calc-campo">
+            <label>Columnas de A</label>
+            <input type="number" id="columnasA" min="1" max="8" value="2">
+          </div>
+
+          <div class="calc-campo" id="campoFilasB">
+            <label>Filas de B</label>
+            <input type="number" id="filasB" min="1" max="8" value="2">
+          </div>
+
+          <div class="calc-campo" id="campoColumnasB">
+            <label>Columnas de B</label>
+            <input type="number" id="columnasB" min="1" max="8" value="2">
+          </div>
+
+        </div>
+
+        <button type="button" class="btn-generar" id="generarMatrices">
+          Generar matrices
+        </button>
+
+      </div>
+
+      <!-- MATRICES -->
+      <div class="calc-entradas">
+
+        <div class="calc-matriz-box">
+          <h4>Matriz A</h4>
+          <div id="matrizA" class="matriz-input"></div>
+        </div>
+
+        <div class="calc-matriz-box" id="contenedorB">
+          <h4>Matriz B</h4>
+          <div id="matrizB" class="matriz-input"></div>
+        </div>
+
+        <div class="calc-matriz-box" id="contenedorVector">
+          <h4>Vector b</h4>
+          <p class="calc-ayuda">Valores del sistema A · x = b</p>
+          <div id="vectorB" class="vector-input"></div>
+        </div>
+
+      </div>
+
+      <!-- BOTONES -->
+      <div class="calc-acciones">
+        <button type="button" class="btn-calcular" id="calcularMatrices">
+          Calcular operación
+        </button>
+
+        <button type="button" class="btn-limpiar" id="limpiarMatrices">
+          Limpiar
+        </button>
+      </div>
+
+      <p class="calc-error" id="errorMatrices"></p>
+
+      <!-- RESULTADOS -->
+      <div class="calc-resultado" id="resultadoMatrices" hidden>
+
+        <div class="resultado-titulo">
+          <span>RESULTADO</span>
+          <h3 id="tituloResultado">Resultado de la operación</h3>
+        </div>
+
+        <div id="resultadoContenido"></div>
+
+        <div class="procedimiento">
+          <h3>Procedimiento paso a paso</h3>
+          <div id="pasosMatrices"></div>
+        </div>
+
+      </div>
+
+      <div class="calc-pie">
+        <span>ALGEBRA PARA TODOS</span>
+        <p>Los cálculos utilizan fracciones exactas para evitar errores de redondeo.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<style>
+
+/* ============================================
+   CALCULADORA DE MATRICES
+   ============================================ */
+
+#calculadora-matrices {
+    background: var(--fondo);
+    padding: 65px 0;
+}
+
+.calc-matrices {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.05);
+}
+
+/* Encabezado */
+
+.calc-header {
+    background: var(--azul-noche);
+    color: white;
+    padding: 30px;
+}
+
+.calc-etiqueta {
+    display: inline-block;
+    background: var(--acento);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font: 800 10px 'Manrope', sans-serif;
+    letter-spacing: .13em;
+}
+
+.calc-header h3 {
+    font: 800 25px 'Manrope', sans-serif;
+    margin: 14px 0 8px;
+}
+
+.calc-header p {
+    color: #c5d0e1;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Configuración */
+
+.calc-config {
+    padding: 25px 30px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--bordes);
+}
+
+.calc-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.calc-campo label {
+    font: 700 12px 'Manrope', sans-serif;
+    color: var(--texto);
+}
+
+.calc-campo input,
+.calc-campo select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--bordes);
+    border-radius: 8px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 500 14px 'Poppins', sans-serif;
+    outline: none;
+}
+
+.calc-campo input:focus,
+.calc-campo select:focus {
+    border-color: var(--acento);
+}
+
+.calc-dimensiones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.btn-generar,
+.btn-calcular,
+.btn-limpiar {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    font: 700 13px 'Manrope', sans-serif;
+    transition: .2s;
+}
+
+.btn-generar {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: var(--acento-suave);
+    color: var(--acento-oscuro);
+}
+
+.btn-generar:hover {
+    background: var(--acento);
+    color: white;
+}
+
+/* Entrada de matrices */
+
+.calc-entradas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px 30px;
+}
+
+.calc-matriz-box {
+    min-width: 0;
+    padding: 20px;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 13px;
+}
+
+.calc-matriz-box h4 {
+    font: 800 16px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+    margin: 0 0 16px;
+}
+
+.calc-ayuda {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin: -8px 0 12px;
+}
+
+.matriz-input {
+    display: grid;
+    grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+    gap: 7px;
+}
+
+.matriz-input input,
+.vector-input input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid var(--bordes);
+    border-radius: 7px;
+    background: var(--blanco);
+    color: var(--texto);
+    font: 600 13px 'Manrope', sans-serif;
+    outline: none;
+}
+
+.matriz-input input:focus,
+.vector-input input:focus {
+    border-color: var(--acento);
+    box-shadow: 0 0 0 2px var(--acento-suave);
+}
+
+.vector-input {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    max-width: 110px;
+}
+
+/* Acciones */
+
+.calc-acciones {
+    display: flex;
+    gap: 12px;
+    padding: 0 30px 25px;
+}
+
+.btn-calcular {
+    flex: 1;
+    padding: 15px;
+    background: var(--acento);
+    color: white;
+    font-size: 14px;
+}
+
+.btn-calcular:hover {
+    background: var(--acento-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-limpiar {
+    padding: 15px 22px;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    color: var(--texto);
+}
+
+.btn-limpiar:hover {
+    border-color: var(--acento);
+    color: var(--acento-oscuro);
+}
+
+/* Error */
+
+.calc-error {
+    color: #d93434;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 30px;
+}
+
+/* Resultado */
+
+.calc-resultado {
+    margin: 0 30px 25px;
+    padding: 25px;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+}
+
+.resultado-titulo {
+    border-bottom: 1px solid var(--bordes);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.resultado-titulo span {
+    font: 800 10px 'Manrope', sans-serif;
+    letter-spacing: .15em;
+    color: var(--acento);
+}
+
+.resultado-titulo h3 {
+    font: 800 21px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+    margin: 7px 0 0;
+}
+
+/* Matrices de resultado */
+
+.resultado-matriz {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 12px 0 18px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--acento);
+    border-right: 3px solid var(--acento);
+    border-radius: 7px;
+    background: var(--blanco);
+}
+
+.resultado-matriz table {
+    width: auto;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.resultado-matriz td {
+    border: none;
+    padding: 7px 13px;
+    text-align: center;
+    font: 700 14px 'Manrope', sans-serif;
+    white-space: nowrap;
+}
+
+.resultado-matriz .separador {
+    border-left: 2px dashed var(--acento);
+}
+
+/* Procedimiento */
+
+.procedimiento {
+    margin-top: 25px;
+}
+
+.procedimiento h3 {
+    font: 800 18px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+    margin-bottom: 18px;
+}
+
+.paso-matriz {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-left: 3px solid var(--acento);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+}
+
+.paso-matriz h4 {
+    font: 800 13px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+    margin: 0 0 9px;
+}
+
+.paso-matriz p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--texto-secundario);
+    margin: 5px 0;
+}
+
+.paso-matriz strong {
+    color: var(--texto);
+}
+
+.calc-pie {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--bordes);
+}
+
+.calc-pie span {
+    font: 800 10px 'Manrope', sans-serif;
+    color: var(--acento);
+    letter-spacing: .15em;
+}
+
+.calc-pie p {
+    margin: 6px 0 0;
+    font-size: 11px;
+    color: var(--texto-secundario);
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .calc-dimensiones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .calc-entradas {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-header,
+    .calc-config {
+        padding: 22px;
+    }
+
+    .calc-entradas {
+        padding: 20px;
+    }
+
+    .calc-acciones {
+        padding: 0 20px 20px;
+    }
+
+    .calc-resultado {
+        margin: 0 20px 20px;
+        padding: 17px;
+    }
+}
+
+@media(max-width: 400px) {
+    .calc-header h3 {
+        font-size: 21px;
+    }
+
+    .calc-acciones {
+        flex-direction: column;
+    }
+
+    .calc-matriz-box {
+        padding: 13px;
+    }
+
+    .matriz-input {
+        gap: 4px;
+    }
+
+    .matriz-input input {
+        height: 38px;
+        font-size: 11px;
+    }
+}
+
+</style>
+
+
+<script>
+
+/* ============================================
+   MOTOR MATEMÁTICO: FRACCIONES EXACTAS
+   ============================================ */
+
+(function() {
+
+const $ = id => document.getElementById(id);
+
+const gcd = (a,b) => {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) {
+        [a,b] = [b,a % b];
+    }
+    return a || 1n;
+};
+
+function F(n,d=1n) {
+    n = BigInt(n);
+    d = BigInt(d);
+    if (d === 0n) throw Error("División entre cero.");
+    if (d < 0n) {
+        n = -n;
+        d = -d;
+    }
+    const g = gcd(n,d);
+    return [n/g,d/g];
+}
+
+const add = (a,b) => F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const sub = (a,b) => F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);
+const mul = (a,b) => F(a[0]*b[0],a[1]*b[1]);
+const div = (a,b) => F(a[0]*b[1],a[1]*b[0]);
+const neg = a => F(-a[0],a[1]);
+const zero = a => a[0] === 0n;
+const one = a => a[0] === a[1];
+const fmt = a => a[1] === 1n ? String(a[0]) : `${a[0]}/${a[1]}`;
+const par = a => a[1] !== 1n || a[0] < 0n ? `(${fmt(a)})` : fmt(a);
+
+function leerNumero(valor) {
+    valor = valor.trim().replace(",", ".");
+
+    if (!valor) throw Error("Completa todos los valores de las matrices.");
+
+    if (valor.includes("/")) {
+        const partes = valor.split("/");
+        if (partes.length !== 2) throw Error("Fracción no válida.");
+        return F(BigInt(partes[0].trim()),BigInt(partes[1].trim()));
+    }
+
+    if (/^[+-]?\d+(\.\d+)?$/.test(valor)) {
+        const partes = valor.split(".");
+        const decimales = partes[1] || "";
+        return F(
+            BigInt(partes[0] + decimales),
+            10n ** BigInt(decimales.length)
+        );
+    }
+
+    throw Error("Introduce números enteros, decimales o fracciones válidas.");
+}
+
+function matrizHTML(M, aug=0) {
+    let html = '<div class="resultado-matriz"><table>';
+
+    M.forEach(fila => {
+        html += "<tr>";
+        fila.forEach((v,j) => {
+            const corte = fila.length - aug;
+            html += `<td class="${aug && j===corte ? 'separador':''}">${fmt(v)}</td>`;
+        });
+        html += "</tr>";
+    });
+
+    return html + "</table></div>";
+}
+
+function paso(titulo,contenido) {
+    return `<div class="paso-matriz"><h4>${titulo}</h4>${contenido}</div>`;
+}
+
+function mostrarResultado(titulo,contenido,pasos) {
+    $("tituloResultado").textContent = titulo;
+    $("resultadoContenido").innerHTML = contenido;
+    $("pasosMatrices").innerHTML = pasos;
+    $("resultadoMatrices").hidden = false;
+    $("resultadoMatrices").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+function error(mensaje) {
+    $("errorMatrices").textContent = mensaje;
+    $("resultadoMatrices").hidden = true;
+}
+
+/* ============================================
+   GENERACIÓN DE MATRICES
+   ============================================ */
+
+const op = $("opMatriz");
+
+function dimensiones() {
+    const tipo = op.value;
+    const cuadrada = tipo === "inversa" || tipo === "lu";
+
+    $("campoFilasB").style.display =
+        ["suma","resta","producto"].includes(tipo) ? "" : "none";
+
+    $("campoColumnasB").style.display =
+        ["suma","resta","producto"].includes(tipo) ? "" : "none";
+
+    $("contenedorB").style.display =
+        ["suma","resta","producto"].includes(tipo) ? "" : "none";
+
+    $("contenedorVector").style.display =
+        tipo === "lu" ? "" : "none";
+
+    if (cuadrada) {
+        $("columnasA").value = $("filasA").value;
+        $("columnasA").readOnly = true;
+    } else {
+        $("columnasA").readOnly = false;
+    }
+
+    if (tipo === "producto") {
+        $("filasB").value = $("columnasA").value;
+        $("filasB").readOnly = true;
+    } else {
+        $("filasB").readOnly = false;
+    }
+
+    generar();
+}
+
+function validarDimension(id) {
+    const valor = Number($(id).value);
+    if (!Number.isInteger(valor) || valor < 1 || valor > 8) {
+        throw Error("Las dimensiones deben estar entre 1 y 8.");
+    }
+    return valor;
+}
+
+function crearEntradas(id,filas,columnas) {
+    const contenedor = $(id);
+    contenedor.innerHTML = "";
+    contenedor.style.setProperty("--columnas",columnas);
+
+    for (let i=0;i<filas;i++) {
+        for (let j=0;j<columnas;j++) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.inputMode = "decimal";
+            input.placeholder = "0";
+            input.value = "";
+            input.setAttribute("aria-label",`Fila ${i+1}, columna ${j+1}`);
+            contenedor.appendChild(input);
+        }
+    }
+}
+
+function generar() {
+    try {
+        const f = validarDimension("filasA");
+        const c = validarDimension("columnasA");
+
+        crearEntradas("matrizA",f,c);
+
+        const tipo = op.value;
+
+        if (["suma","resta","producto"].includes(tipo)) {
+            const fb = validarDimension("filasB");
+            const cb = validarDimension("columnasB");
+            crearEntradas("matrizB",fb,cb);
+        }
+
+        if (tipo === "lu") {
+            $("vectorB").innerHTML = "";
+            for (let i=0;i<f;i++) {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.inputMode = "decimal";
+                input.placeholder = `b${i+1}`;
+                input.setAttribute("aria-label",`Componente b ${i+1}`);
+                $("vectorB").appendChild(input);
+            }
+        }
+
+        error("");
+    } catch(e) {
+        error(e.message);
+    }
+}
+
+function leerMatriz(id,filas,columnas) {
+    const inputs = $(id).querySelectorAll("input");
+    const M = [];
+    let k = 0;
+
+    for (let i=0;i<filas;i++) {
+        const fila = [];
+        for (let j=0;j<columnas;j++) {
+            fila.push(leerNumero(inputs[k++].value));
+        }
+        M.push(fila);
+    }
+    return M;
+}
+
+function identidad(n) {
+    return Array.from({length:n},(_,i)=>
+        Array.from({length:n},(_,j)=>F(i===j?1:0))
+    );
+}
+
+function clonar(M) {
+    return M.map(f=>f.map(v=>F(v[0],v[1])));
+}
+
+/* ============================================
+   1 Y 2. SUMA Y RESTA
+   ============================================ */
+
+function sumarRestar(A,B,resta) {
+    if (A.length!==B.length || A[0].length!==B[0].length) {
+        throw Error("Las matrices deben tener las mismas dimensiones.");
+    }
+
+    const C = A.map((fila,i)=>fila.map((v,j)=>
+        resta ? sub(v,B[i][j]) : add(v,B[i][j])
+    ));
+
+    const pasos = paso("Paso 1. Identificar las dimensiones",
+        `<p>A y B tienen el mismo orden: ${A.length} × ${A[0].length}.</p>`
+    ) + paso("Paso 2. Operar cada elemento",
+        `<p>Se realizan las operaciones correspondientes en cada posición:</p>
+         <p><strong>c(i,j) = a(i,j) ${resta?"−":"+"} b(i,j)</strong></p>`
+    ) + paso("Paso 3. Resultado",
+        matrizHTML(C)
+    );
+
+    mostrarResultado(resta?"Resta de matrices":"Suma de matrices",
+        matrizHTML(C),pasos);
+}
+
+/* ============================================
+   3. MULTIPLICACIÓN
+   ============================================ */
+
+function multiplicar(A,B) {
+    if (A[0].length!==B.length) {
+        throw Error("Las columnas de A deben coincidir con las filas de B.");
+    }
+
+    const m=A.length, n=B.length, p=B[0].length;
+    const C=Array.from({length:m},()=>Array.from({length:p},()=>F(0)));
+    let desarrollo="";
+
+    for(let i=0;i<m;i++) {
+        for(let j=0;j<p;j++) {
+            const terminos=[];
+            for(let k=0;k<n;k++) {
+                C[i][j]=add(C[i][j],mul(A[i][k],B[k][j]));
+                terminos.push(`${par(A[i][k])} · ${par(B[k][j])}`);
+            }
+            desarrollo+=`<p><strong>c${i+1}${j+1}</strong> = ${terminos.join(" + ")} = <strong>${fmt(C[i][j])}</strong></p>`;
+        }
+    }
+
+    const pasos=paso("Paso 1. Verificar dimensiones",
+        `<p>A es ${m} × ${n} y B es ${n} × ${p}.</p>
+         <p>El resultado será una matriz de ${m} × ${p}.</p>`
+    )+paso("Paso 2. Multiplicar filas por columnas",desarrollo)
+     +paso("Paso 3. Resultado",matrizHTML(C));
+
+    mostrarResultado("Producto de matrices",matrizHTML(C),pasos);
+}
+
+/* ============================================
+   4. TRANSPUESTA
+   ============================================ */
+
+function transpuesta(A) {
+    const T=A[0].map((_,j)=>A.map(f=>f[j]));
+
+    const pasos=paso("Paso 1. Identificar las filas y columnas",
+        `<p>La matriz original tiene orden ${A.length} × ${A[0].length}.</p>`
+    )+paso("Paso 2. Intercambiar filas por columnas",
+        `<p>La primera fila pasa a ser la primera columna, y así sucesivamente.</p>
+         <p><strong>(Aᵀ)ij = Aji</strong></p>`
+    )+paso("Paso 3. Resultado",
+        matrizHTML(T)
+    );
+
+    mostrarResultado("Matriz transpuesta",matrizHTML(T),pasos);
+}
+
+/* ============================================
+   5. INVERSA - GAUSS JORDAN
+   ============================================ */
+
+function inversa(A) {
+    const n=A.length;
+
+    if(A.some(f=>f.length!==n)) {
+        throw Error("La matriz debe ser cuadrada.");
+    }
+
+    let M=A.map((f,i)=>[
+        ...clonar([f])[0],
+        ...identidad(n)[i]
+    ]);
+
+    let pasos=paso("Paso 1. Formar la matriz aumentada",
+        `<p>Se construye la matriz [A | I], uniendo la matriz original con la identidad.</p>
+         ${matrizHTML(M,n)}`
+    );
+
+    let contador=1;
+
+    for(let col=0;col<n;col++) {
+        let pivote=col;
+
+        while(pivote<n && zero(M[pivote][col])) pivote++;
+
+        if(pivote===n) {
+            throw Error("La matriz no tiene inversa porque su determinante es cero.");
+        }
+
+        if(pivote!==col) {
+            [M[col],M[pivote]]=[M[pivote],M[col]];
+            pasos+=paso(`Paso ${contador++}. Intercambio de filas`,
+                `<p>F${col+1} ↔ F${pivote+1}</p>${matrizHTML(M,n)}`
+            );
+        }
+
+        if(!one(M[col][col])) {
+            const d=M[col][col];
+            M[col]=M[col].map(v=>div(v,d));
+            pasos+=paso(`Paso ${contador++}. Convertir el pivote en uno`,
+                `<p>F${col+1} ← F${col+1} / ${par(d)}</p>${matrizHTML(M,n)}`
+            );
+        }
+
+        for(let r=0;r<n;r++) {
+            if(r===col || zero(M[r][col])) continue;
+
+            const factor=M[r][col];
+            M[r]=M[r].map((v,j)=>sub(v,mul(factor,M[col][j])));
+
+            pasos+=paso(`Paso ${contador++}. Eliminar elemento de la columna`,
+                `<p>F${r+1} ← F${r+1} − (${fmt(factor)}) · F${col+1}</p>
+                 ${matrizHTML(M,n)}`
+            );
+        }
+    }
+
+    const inv=M.map(f=>f.slice(n));
+
+    const comprobacion=A.map((f,i)=>inv[0].map((_,j)=>
+        f.reduce((s,v,k)=>add(s,mul(v,inv[k][j])),F(0))
+    ));
+
+    pasos+=paso("Resultado final: matriz inversa",
+        matrizHTML(inv)
+    )+paso("Comprobación: A · A⁻¹ = I",
+        `<p>El producto debe dar la matriz identidad:</p>${matrizHTML(comprobacion)}`
+    );
+
+    mostrarResultado("Matriz inversa mediante Gauss-Jordan",
+        matrizHTML(inv),pasos);
+}
+
+/* ============================================
+   6. FACTORIZACIÓN LU - DOOLITTLE
+   ============================================ */
+
+function lu(A) {
+    const n=A.length;
+
+    if(A.some(f=>f.length!==n)) {
+        throw Error("La factorización LU requiere una matriz cuadrada.");
+    }
+
+    let U=clonar(A);
+    let L=identidad(n);
+
+    let pasos=paso("Paso 1. Inicializar matrices",
+        `<p>Se establece L como matriz identidad y U como una copia de A.</p>
+         <p><strong>A = L · U</strong></p>
+         <p>L inicial:</p>${matrizHTML(L)}
+         <p>U inicial:</p>${matrizHTML(U)}`
+    );
+
+    for(let k=0;k<n;k++) {
+        if(zero(U[k][k])) {
+            throw Error("Se encontró un pivote cero. Esta matriz requiere intercambio de filas (PA = LU).");
+        }
+
+        for(let i=k+1;i<n;i++) {
+            const m=div(U[i][k],U[k][k]);
+            L[i][k]=m;
+
+            U[i]=U[i].map((v,j)=>sub(v,mul(m,U[k][j])));
+
+            pasos+=paso(`Eliminar elemento de la fila ${i+1}`,
+                `<p>Multiplicador: m${i+1}${k+1} = ${fmt(m)}</p>
+                 <p>F${i+1} ← F${i+1} − (${fmt(m)}) · F${k+1}</p>
+                 <p>Matriz L:</p>${matrizHTML(L)}
+                 <p>Matriz U:</p>${matrizHTML(U)}`
+            );
+        }
+    }
+
+    const producto=L.map((f,i)=>U[0].map((_,j)=>
+        f.reduce((s,v,k)=>add(s,mul(v,U[k][j])),F(0))
+    ));
+
+    const coincide=producto.every((f,i)=>
+        f.every((v,j)=>fmt(v)===fmt(A[i][j]))
+    );
+
+    pasos+=paso("Resultado de la factorización",
+        `<p><strong>Matriz L (triangular inferior):</strong></p>
+         ${matrizHTML(L)}
+         <p><strong>Matriz U (triangular superior):</strong></p>
+         ${matrizHTML(U)}
+         <p><strong>Comprobación L · U = A:</strong> ${coincide?"Correcta ✓":"Incorrecta"}</p>`
+    );
+
+    let contenido=`<p><strong>Matriz L</strong></p>${matrizHTML(L)}
+                   <p><strong>Matriz U</strong></p>${matrizHTML(U)}`;
+
+    // Resolver Ax=b si el usuario completa el vector.
+    const inputs=$("vectorB").querySelectorAll("input");
+    const hayVector=Array.from(inputs).some(x=>x.value.trim()!=="");
+
+    if(hayVector) {
+        if(Array.from(inputs).some(x=>x.value.trim()==="")) {
+            throw Error("Completa todos los valores del vector b.");
+        }
+
+        const b=Array.from(inputs,x=>leerNumero(x.value));
+        const solucion=resolverLU(L,U,b);
+
+        contenido+=`<p><strong>Solución del sistema:</strong></p>
+                    ${solucion.map((v,i)=>`<p>x${i+1} = <strong>${fmt(v)}</strong></p>`).join("")}`;
+
+        pasos+=paso("Resolver L · y = b (sustitución hacia adelante)",
+            solucion.pasoY
+        )+paso("Resolver U · x = y (sustitución hacia atrás)",
+            solucion.pasoX
+        )+paso("Solución final del sistema",
+            solucion.x.map((v,i)=>`<p><strong>x${i+1} = ${fmt(v)}</strong></p>`).join("")
+        );
+    }
+
+    mostrarResultado("Factorización LU",contenido,pasos);
+}
+
+/* ============================================
+   RESOLUCIÓN DEL SISTEMA LU
+   ============================================ */
+
+function resolverLU(L,U,b) {
+    const n=L.length;
+    const y=Array(n).fill(null);
+    const x=Array(n).fill(null);
+
+    let pasoY="";
+
+    for(let i=0;i<n;i++) {
+        let suma=F(0);
+        for(let j=0;j<i;j++) suma=add(suma,mul(L[i][j],y[j]));
+
+        y[i]=div(sub(b[i],suma),L[i][i]);
+
+        pasoY+=`<p>y${i+1} = (${fmt(b[i])} − ${fmt(suma)}) / ${fmt(L[i][i])} = <strong>${fmt(y[i])}</strong></p>`;
+    }
+
+    let pasoX="";
+
+    for(let i=n-1;i>=0;i--) {
+        if(zero(U[i][i])) {
+            throw Error("No se puede resolver: la diagonal de U contiene un cero.");
+        }
+
+        let suma=F(0);
+        for(let j=i+1;j<n;j++) suma=add(suma,mul(U[i][j],x[j]));
+
+        x[i]=div(sub(y[i],suma),U[i][i]);
+
+        pasoX+=`<p>x${i+1} = (${fmt(y[i])} − ${fmt(suma)}) / ${fmt(U[i][i])} = <strong>${fmt(x[i])}</strong></p>`;
+    }
+
+    return {x,pasoY,pasoX};
+}
+
+/* ============================================
+   EJECUTAR OPERACIÓN
+   ============================================ */
+
+$("calcularMatrices").addEventListener("click",()=>{
+    try {
+        error("");
+
+        const tipo=op.value;
+        const f=validarDimension("filasA");
+        const c=validarDimension("columnasA");
+        const A=leerMatriz("matrizA",f,c);
+
+        if(tipo==="suma" || tipo==="resta" || tipo==="producto") {
+            const fb=validarDimension("filasB");
+            const cb=validarDimension("columnasB");
+            const B=leerMatriz("matrizB",fb,cb);
+
+            if(tipo==="suma") sumarRestar(A,B,false);
+            if(tipo==="resta") sumarRestar(A,B,true);
+            if(tipo==="producto") multiplicar(A,B);
+        }
+
+        if(tipo==="transpuesta") transpuesta(A);
+        if(tipo==="inversa") inversa(A);
+        if(tipo==="lu") lu(A);
+
+    } catch(e) {
+        error(e.message || "No se pudo realizar la operación.");
+    }
+});
+
+/* ============================================
+   EVENTOS
+   ============================================ */
+
+$("generarMatrices").addEventListener("click",generar);
+
+op.addEventListener("change",dimensiones);
+
+$("filasA").addEventListener("change",()=>{
+    if(op.value==="inversa" || op.value==="lu") {
+        $("columnasA").value=$("filasA").value;
+    }
+    if(op.value==="producto") {
+        $("filasB").value=$("columnasA").value;
+    }
+    generar();
+});
+
+$("columnasA").addEventListener("change",()=>{
+    if(op.value==="producto") {
+        $("filasB").value=$("columnasA").value;
+    }
+    generar();
+});
+
+["filasB","columnasB"].forEach(id=>{
+    $(id).addEventListener("change",generar);
+});
+
+$("limpiarMatrices").addEventListener("click",()=>{
+    document.querySelectorAll(
+        "#calculadora-matrices input"
+    ).forEach(x=>x.value="");
+
+    $("resultadoMatrices").hidden=true;
+    error("");
+    generar();
+});
+
+dimensiones();
+
+})();
+</script>

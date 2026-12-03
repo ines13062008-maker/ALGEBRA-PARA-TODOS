@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>Tema 4: Métodos numéricos en matrices | ÁLGEBRA PARA TODOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="temas-extras.css">
+</head>
+
+<!-- Color de este tema: menta -->
+<body class="pagina-tema tema-menta">
+
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio" aria-label="Ir al inicio">
+      <span class="simbolo-marca">∑</span><span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== PORTADA DEL TEMA ===== -->
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+        <div>
+          <span class="etiqueta-tema">TEMA 4</span>
+          <h1>Métodos numéricos <span>en matrices</span></h1>
+          <p>Organiza datos en tablas de números y aprende a operar, factorizar e invertir matrices.</p>
+          <div class="chips">
+            <span>Tipos de matrices</span>
+            <span>Operaciones</span>
+            <span>Método LU</span>
+            <span>Matriz inversa</span>
+          </div>
+        </div>
+        <div class="hero-simbolo" aria-hidden="true">[ ]</div>
+      </div>
+    </section>
+
+    <nav class="indice-tema" aria-label="Contenido del tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#formulas">Fórmulas</a>
+        <a href="#visual">Visual</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#datos">Datos</a>
+        <a href="#herramienta">Calculadora</a>
+        <a href="#evaluacion">Evaluación</a>
+      </div>
+    </nav>
+
+    <!-- ===== 1. INTRODUCCIÓN ===== -->
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">1</span><h2>Introducción</h2></div>
+        <p class="texto-intro">
+          Una <strong>matriz</strong> es una tabla rectangular de números ordenados en filas y columnas.
+          Sirve para guardar datos y para resolver muchos problemas a la vez: sistemas de ecuaciones,
+          transformaciones de imágenes, redes y modelos de datos. Los <strong>métodos numéricos en matrices</strong>
+          son procedimientos para operarlas y resolverlas de forma ordenada, justo como lo hace una computadora.
+        </p>
+        <div class="grid-3">
+          <div class="tarjeta-info"><div class="icono-info">🖼️</div><h3>Gráficos</h3><p>Girar, escalar y mover figuras 3D se hace multiplicando matrices.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">🌐</div><h3>Redes y datos</h3><p>Las conexiones de una red o una tabla de datos se guardan como matrices.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">⚙️</div><h3>Sistemas</h3><p>LU e inversa resuelven sistemas A·x = b de forma eficiente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. CONCEPTOS ===== -->
+    <section class="bloque claro" id="conceptos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">2</span><h2>Conceptos importantes</h2></div>
+        <div class="grid-4">
+          <div class="tarjeta-concepto"><h3>Matriz</h3><p>Tabla de números en m filas y n columnas.</p><small>Se escribe con letras mayúsculas: A, B, C.</small></div>
+          <div class="tarjeta-concepto"><h3>Orden</h3><p>Es m × n: número de filas por número de columnas.</p><small>Una matriz de 2 filas y 3 columnas es de orden 2 × 3.</small></div>
+          <div class="tarjeta-concepto"><h3>Elemento aᵢⱼ</h3><p>Número que está en la fila i y la columna j.</p><small>a₂₁ es el elemento de la fila 2, columna 1.</small></div>
+          <div class="tarjeta-concepto"><h3>Matriz cuadrada</h3><p>Tiene igual número de filas y columnas (n × n).</p><small>Solo las cuadradas pueden tener inversa y factorización LU.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. FÓRMULAS ===== -->
+    <section class="bloque" id="formulas">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">3</span><h2>Fórmulas y métodos</h2></div>
+
+        <div class="grid-3 formulas">
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">SUMA Y RESTA</span>
+            <div class="formula-caja">(A ± B)<sub>ij</sub> = a<sub>ij</sub> ± b<sub>ij</sub></div>
+            <p>Se opera entrada por entrada. <b>Condición:</b> A y B deben tener el mismo orden.</p>
+          </article>
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">PRODUCTO</span>
+            <div class="formula-caja">(A·B)<sub>ij</sub> = Σ a<sub>ik</sub>·b<sub>kj</sub></div>
+            <p>Fila i de A por columna j de B. <b>Condición:</b> columnas de A = filas de B. Si A es m×n y B es n×p, A·B es m×p.</p>
+          </article>
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">TRANSPUESTA</span>
+            <div class="formula-caja">(Aᵀ)<sub>ij</sub> = a<sub>ji</sub></div>
+            <p>Las filas pasan a ser columnas y las columnas pasan a ser filas.</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="metodo-card">
+            <span class="mini-etiqueta">MÉTODO LU</span>
+            <div class="formula-caja">A = L · U</div>
+            <p class="nota-metodo"><b>L</b> es triangular inferior con unos en la diagonal (guarda los multiplicadores) y <b>U</b> es triangular superior (el resultado de eliminar).</p>
+            <ol class="pasos">
+              <li>Con operaciones entre filas haz ceros debajo de la diagonal; el resultado es U.</li>
+              <li>Guarda cada multiplicador m<sub>ik</sub> = a<sub>ik</sub> / a<sub>kk</sub> en la posición (i, k) de L.</li>
+              <li>Resuelve <b>L·y = b</b> hacia adelante.</li>
+              <li>Resuelve <b>U·x = y</b> hacia atrás.</li>
+            </ol>
+          </article>
+
+          <article class="metodo-card">
+            <span class="mini-etiqueta">MATRIZ INVERSA</span>
+            <div class="formula-caja">A · A⁻¹ = A⁻¹ · A = I</div>
+            <p class="nota-metodo"><b>Existe</b> solo si A es cuadrada y det(A) ≠ 0.</p>
+            <ol class="pasos">
+              <li><b>Método de Gauss-Jordan:</b> forma [A | I] y con operaciones entre filas llega a [I | A⁻¹].</li>
+              <li><b>Caso 2 × 2:</b> si A = [a b; c d], entonces A⁻¹ = <span class="fraccion"><span>1</span><span>ad − bc</span></span> · [d −b; −c a].</li>
+              <li>Comprueba siempre que A·A⁻¹ = I.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="tabla-scroll espacio-arriba">
+          <table class="tabla-simbolos">
+            <thead><tr><th>Símbolo</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td>A, B</td><td>Matrices</td></tr>
+              <tr><td>I</td><td>Matriz identidad: unos en la diagonal y ceros fuera de ella</td></tr>
+              <tr><td>L, U</td><td>Matrices triangular inferior y triangular superior</td></tr>
+              <tr><td>A⁻¹</td><td>Matriz inversa de A</td></tr>
+              <tr><td>det(A)</td><td>Determinante de A. En 2 × 2: ad − bc</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+   <!-- ===== 4. RECURSOS VISUALES ===== -->
+<section class="bloque claro" id="visual">
+  <div class="contenedor">
+
+    <div class="titulo-bloque">
+      <span class="num-bloque">4</span>
+      <h2>Tipos de matrices</h2>
+    </div>
+
+    <div class="grid-tipos">
+
+      <div class="tipo-matriz">
+        <h4>Matriz identidad</h4>
+        <img src="Identidad.jpeg" alt="Ejemplo de matriz identidad">
+        <small>Su diagonal principal contiene unos y los demás elementos son cero.</small>
+      </div>
+
+      <div class="tipo-matriz">
+        <h4>Matriz diagonal</h4>
+        <img src="diagonal.jpeg" alt="Ejemplo de matriz diagonal">
+        <small>Solo tiene elementos diferentes de cero en su diagonal principal.</small>
+      </div>
+
+      <div class="tipo-matriz">
+        <h4>Matriz triangular superior</h4>
+        <img src="Triangular.jpeg" alt="Ejemplo de matriz triangular superior">
+        <small>Todos los elementos debajo de la diagonal principal son cero.</small>
+      </div>
+
+      <div class="tipo-matriz">
+        <h4>Matriz triangular inferior</h4>
+        <img src="tinferior.jpeg" alt="Ejemplo de matriz triangular inferior">
+        <small>Todos los elementos encima de la diagonal principal son cero.</small>
+      </div>
+
+      <div class="tipo-matriz">
+        <h4>Matriz simétrica</h4>
+        <img src="simetri.jpeg" alt="Ejemplo de matriz simétrica">
+        <small>Es igual a su matriz transpuesta.</small>
+      </div>
+
+      <div class="tipo-matriz">
+        <h4>Matriz nula</h4>
+        <img src="nula.jpeg" alt="Ejemplo de matriz nula">
+        <small>Todos sus elementos son iguales a cero.</small>
+      </div>
+
+    </div>
+
+    <p class="nota-tabla">
+      Otras: <b>matriz fila</b> (1 × n),
+      <b>matriz columna</b> (m × 1) y
+      <b>matriz cuadrada</b> (n × n).
+    </p>
+
+    <h3 class="subtitulo">Así se factoriza con LU</h3>
+
+    <div class="figura lu-visual">
+      <img src="facto.jpg"
+           alt="Representación gráfica de la factorización LU">
+    </div>
+
+    <div class="flujo-lu">
+      <span>A · x = b</span>
+      <i>→</i>
+      <span>L · y = b</span>
+      <i>→</i>
+      <span>U · x = y</span>
+    </div>
+
+    <p class="nota-tabla">
+      Ventaja: si cambia solo el vector b, no hay que volver a realizar
+      la eliminación. Se pueden reutilizar las matrices L y U.
+    </p>
+
+  </div>
+</section>
+
+    <!-- ===== 5. EJEMPLOS RESUELTOS ===== -->
+    <section class="bloque" id="ejemplos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">5</span><h2>Ejemplos resueltos</h2></div>
+
+        <!-- Ejemplo 1 -->
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 1</span><h3>Operaciones con matrices</h3></header>
+          <p class="enunciado">Dadas
+            A = <table class="matriz"><tbody><tr><td>2</td><td>1</td></tr><tr><td>0</td><td>3</td></tr></tbody></table> y B = <table class="matriz"><tbody><tr><td>1</td><td>4</td></tr><tr><td>2</td><td>−1</td></tr></tbody></table>
+            calcula A + B, 2A, A·B, B·A y Aᵀ.</p>
+          <ol class="pasos">
+            <li><strong>Suma A + B</strong> (entrada por entrada):<br>
+              (2+1, 1+4; 0+2, 3+(−1)) = <table class="matriz"><tbody><tr><td>3</td><td>5</td></tr><tr><td>2</td><td>2</td></tr></tbody></table></li>
+            <li><strong>Escalar 2A</strong> (multiplicamos cada entrada por 2):<br>
+              (2·2, 2·1; 2·0, 2·3) = <table class="matriz"><tbody><tr><td>4</td><td>2</td></tr><tr><td>0</td><td>6</td></tr></tbody></table></li>
+            <li><strong>Producto A·B.</strong> A es 2×2 y B es 2×2, entonces A·B es 2×2.<br>
+              c₁₁ = 2·1 + 1·2 = 4 &nbsp;·&nbsp; c₁₂ = 2·4 + 1·(−1) = 7<br>
+              c₂₁ = 0·1 + 3·2 = 6 &nbsp;·&nbsp; c₂₂ = 0·4 + 3·(−1) = −3<br>
+              A·B = <table class="matriz"><tbody><tr><td>4</td><td>7</td></tr><tr><td>6</td><td>−3</td></tr></tbody></table></li>
+            <li><strong>Producto B·A.</strong><br>
+              d₁₁ = 1·2 + 4·0 = 2 &nbsp;·&nbsp; d₁₂ = 1·1 + 4·3 = 13<br>
+              d₂₁ = 2·2 + (−1)·0 = 4 &nbsp;·&nbsp; d₂₂ = 2·1 + (−1)·3 = −1<br>
+              B·A = <table class="matriz"><tbody><tr><td>2</td><td>13</td></tr><tr><td>4</td><td>−1</td></tr></tbody></table><br>
+              <b>Observa:</b> A·B ≠ B·A. El producto de matrices <b>no es conmutativo</b>.</li>
+            <li><strong>Transpuesta Aᵀ</strong> (filas ↔ columnas):<br>
+              Aᵀ = <table class="matriz"><tbody><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>3</td></tr></tbody></table></li>
+          </ol>
+        </article>
+
+        <!-- Ejemplo 2 -->
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 2</span><h3>Método LU</h3></header>
+          <p class="enunciado">Resuelve con factorización LU:<br>
+            <b>2x₁ + x₂ + x₃ = 7</b><br>
+            <b>4x₁ + 3x₂ + 3x₃ = 19</b><br>
+            <b>8x₁ + 7x₂ + 9x₃ = 49</b></p>
+          <ol class="pasos">
+            <li><strong>Escribimos A y b.</strong><br>
+              A = <table class="matriz"><tbody><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>4</td><td>3</td><td>3</td></tr><tr><td>8</td><td>7</td><td>9</td></tr></tbody></table> b = <table class="matriz"><tbody><tr><td>7</td></tr><tr><td>19</td></tr><tr><td>49</td></tr></tbody></table></li>
+            <li><strong>Primera columna.</strong> Multiplicadores: m₂₁ = 4/2 = <b>2</b> y m₃₁ = 8/2 = <b>4</b>.<br>
+              F₂ ← F₂ − 2·F₁ = (0, 1, 1) &nbsp;·&nbsp; F₃ ← F₃ − 4·F₁ = (0, 3, 5)</li>
+            <li><strong>Segunda columna.</strong> Multiplicador: m₃₂ = 3/1 = <b>3</b>.<br>
+              F₃ ← F₃ − 3·F₂ = (0, 0, 5 − 3) = (0, 0, 2)</li>
+            <li><strong>Formamos U y L.</strong> U es lo que quedó; L tiene unos en la diagonal y los multiplicadores debajo.<br>
+              U = <table class="matriz"><tbody><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>2</td></tr></tbody></table> L = <table class="matriz"><tbody><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>4</td><td>3</td><td>1</td></tr></tbody></table><br>
+              Comprobación (fila 3 de L·U): 4·(2,1,1) + 3·(0,1,1) + 1·(0,0,2) = (8, 7, 9) ✓</li>
+            <li><strong>Resolvemos L·y = b</strong> (hacia adelante):<br>
+              y₁ = 7<br>
+              2y₁ + y₂ = 19 &nbsp;→&nbsp; 14 + y₂ = 19 &nbsp;→&nbsp; y₂ = <b>5</b><br>
+              4y₁ + 3y₂ + y₃ = 49 &nbsp;→&nbsp; 28 + 15 + y₃ = 49 &nbsp;→&nbsp; y₃ = <b>6</b></li>
+            <li><strong>Resolvemos U·x = y</strong> (hacia atrás):<br>
+              2x₃ = 6 &nbsp;→&nbsp; x₃ = <b>3</b><br>
+              x₂ + x₃ = 5 &nbsp;→&nbsp; x₂ = 5 − 3 = <b>2</b><br>
+              2x₁ + x₂ + x₃ = 7 &nbsp;→&nbsp; 2x₁ + 2 + 3 = 7 &nbsp;→&nbsp; x₁ = <b>1</b></li>
+            <li><strong>Comprobamos en el sistema original.</strong><br>
+              2(1) + 2 + 3 = 7 ✓ &nbsp;·&nbsp; 4(1) + 3(2) + 3(3) = 19 ✓ &nbsp;·&nbsp; 8(1) + 7(2) + 9(3) = 49 ✓<br>
+              <b>Solución: x₁ = 1, x₂ = 2, x₃ = 3.</b></li>
+          </ol>
+        </article>
+
+        <!-- Ejemplo 3 -->
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 3</span><h3>Matriz inversa</h3></header>
+          <p class="enunciado">Calcula la inversa de A = <table class="matriz"><tbody><tr><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td></tr></tbody></table> con Gauss-Jordan y verifícala.</p>
+          <ol class="pasos">
+            <li><strong>¿Existe la inversa?</strong> det(A) = 2·3 − 1·4 = 6 − 4 = <b>2</b>. Como es distinto de 0, sí existe.</li>
+            <li><strong>Formamos [A | I].</strong>
+              <div class="mat-linea"><table class="matriz"><tbody><tr><td>2</td><td>1</td><td class="aug">1</td><td>0</td></tr><tr><td>4</td><td>3</td><td class="aug">0</td><td>1</td></tr></tbody></table></div></li>
+            <li><strong>Hacemos cero debajo del pivote.</strong> F₂ ← F₂ − 2·F₁
+              <div class="mat-linea"><table class="matriz"><tbody><tr><td>2</td><td>1</td><td class="aug">1</td><td>0</td></tr><tr><td>0</td><td>1</td><td class="aug">−2</td><td>1</td></tr></tbody></table></div></li>
+            <li><strong>Hacemos cero arriba del segundo pivote.</strong> F₁ ← F₁ − F₂
+              <div class="mat-linea"><table class="matriz"><tbody><tr><td>2</td><td>0</td><td class="aug">3</td><td>−1</td></tr><tr><td>0</td><td>1</td><td class="aug">−2</td><td>1</td></tr></tbody></table></div></li>
+            <li><strong>Pivote de F₁ igual a 1.</strong> F₁ ← F₁ / 2
+              <div class="mat-linea"><table class="matriz"><tbody><tr><td>1</td><td>0</td><td class="aug">3/2</td><td>−1/2</td></tr><tr><td>0</td><td>1</td><td class="aug">−2</td><td>1</td></tr></tbody></table></div>
+              A la derecha quedó la inversa: A⁻¹ = <table class="matriz"><tbody><tr><td>3/2</td><td>−1/2</td></tr><tr><td>−2</td><td>1</td></tr></tbody></table></li>
+            <li><strong>Comprobamos con la fórmula 2 × 2:</strong> A⁻¹ = (1/2)·[3 −1; −4 2] = [3/2 −1/2; −2 1] ✓</li>
+            <li><strong>Comprobamos A·A⁻¹ = I:</strong><br>
+              fila 1: 2·(3/2) + 1·(−2) = 1 &nbsp;y&nbsp; 2·(−1/2) + 1·1 = 0<br>
+              fila 2: 4·(3/2) + 3·(−2) = 0 &nbsp;y&nbsp; 4·(−1/2) + 3·1 = 1 &nbsp;→&nbsp; resulta la identidad ✓</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!--  DATOS IMPORTANTES  -->
+    <section class="bloque" id="datos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">7</span><h2>Datos importantes</h2></div>
+        <div class="grid-4">
+          <div class="dato"><h3>🎯 Aplicaciones</h3><p>Gráficos por computadora, redes neuronales, ingeniería estructural y resolver muchos sistemas con la misma matriz A.</p></div>
+          <div class="dato dato-alerta"><h3>⚠️ Errores frecuentes</h3>
+            <ul>
+              <li>Multiplicar sin revisar que las dimensiones sean compatibles.</li>
+              <li>Creer que A·B = B·A.</li>
+              <li>Buscar la inversa cuando det(A) = 0.</li>
+              <li>Olvidar los multiplicadores (o su signo) al armar L.</li>
+            </ul>
+          </div>
+          <div class="dato"><h3>💡 Consejos</h3><p>En el producto, recorre la fila de A y la columna de B con el dedo. Siempre comprueba L·U = A o A·A⁻¹ = I.</p></div>
+          <div class="dato"><h3>📌 Recuerda</h3><p>Si un pivote es 0 en LU, hay que intercambiar filas (PA = LU). Con la misma A, LU evita repetir la eliminación.</p></div>
+        </div>
+      </div>
+    </section>
+
+    
+
+<!-- CALCULADORA -->
+<section class="bloque claro" id="herramienta">
+  <div class="contenedor">
+
+    <div class="panel-oscuro">
+      <div>
+        <span class="mini-etiqueta claro">HERRAMIENTA INTERACTIVA</span>
+
+        <h2>Calculadora de matrices</h2>
+
+        <p>
+          Suma, resta, multiplica, transpón, calcula la inversa
+          o factoriza con LU y resuelve A·x = b.
+          Muestra el procedimiento paso a paso y utiliza fracciones exactas.
+        </p>
+
+        <ol class="como-usar">
+          <li>Presiona el botón para abrir la calculadora.</li>
+          <li>Selecciona la operación que deseas realizar.</li>
+          <li>Introduce los valores de las matrices.</li>
+          <li>Presiona calcular y observa el procedimiento.</li>
+        </ol>
+
+        <a class="boton boton-claro btn-externo"
+           href="calculadora-matrices.html"
+           target="_blank"
+           rel="noopener">
+          Abrir calculadora
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- ===== COMPRUEBA LO QUE APRENDISTE ===== -->
+    <section class="bloque" id="evaluacion">
+      <div class="contenedor">
+        <div class="caja-evaluacion">
+          <div>
+            <span class="mini-etiqueta">EVALUACIÓN</span>
+            <h2>Comprueba lo que aprendiste</h2>
+            <p>Responde el cuestionario del tema</p>
+          </div>
+
+      
+          <a class="boton boton-principal btn-externo" data-enlace="cuestionario del Tema 4"
+             href="#" target="_blank" rel="noopener">INICIAR</a>
+        
+        </div>
+
+    </section>
+
+  </main>
+
+  <footer class="pie-tema">ÁLGEBRA PARA TODOS · UNIFRANZ</footer>
+
+</body>
+</html>

@@ -1,0 +1,1044 @@
+/* ============================================
+   ÁLGEBRA PARA TODOS - Estilos de las páginas de temas
+   Se carga DESPUÉS de style.css y reutiliza sus variables
+   (--azul-noche, --blanco, --fondo, --texto, --bordes, etc.)
+   ============================================ */
+
+
+/* ---------- Colores de cada tema ----------
+   Cambia la clase del <body> para cambiar todo el color del tema. */
+
+.tema-coral {
+    --acento: #f84545;
+    --acento-oscuro: #d93434;
+    --acento-suave: #fff0ed;
+}
+
+/* Colores de los demás temas */
+.tema-azul    { --acento: #3f78bd; --acento-oscuro: #2f629f; --acento-suave: #eaf3ff; }
+.tema-violeta { --acento: #7a58c8; --acento-oscuro: #6544ad; --acento-suave: #f2edff; }
+.tema-menta   { --acento: #2f9670; --acento-oscuro: #257a5b; --acento-suave: #e9f9f2; }
+.tema-ambar   { --acento: #c8921a; --acento-oscuro: #a67713; --acento-suave: #fff6df; }
+.tema-rosado  { --acento: #c24c83; --acento-oscuro: #a23c6c; --acento-suave: #ffedf4; }
+.tema-agua    { --acento: #2f8995; --acento-oscuro: #246f79; --acento-suave: #e6f8fa; }
+
+
+/* ---------- Estructura general ---------- */
+
+.contenedor {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.bloque {
+    padding: 60px 0;
+}
+
+.bloque.claro {
+    background: var(--blanco);
+}
+
+.titulo-bloque {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.titulo-bloque h2 {
+    font: 800 28px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.num-bloque {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 15px 'Manrope', sans-serif;
+    flex-shrink: 0;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+sub {
+    font-size: 0.65em;
+    line-height: 0;
+}
+
+
+/* ---------- Portada del tema ---------- */
+
+.hero-tema {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    padding: 64px 0;
+    border-bottom: 4px solid var(--acento);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 30px;
+}
+
+.etiqueta-tema {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.16em;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.hero-tema h1 {
+    font: 800 clamp(34px, 5vw, 54px)/1.1 'Manrope', sans-serif;
+    letter-spacing: -0.03em;
+    margin: 18px 0 12px;
+}
+
+.hero-tema h1 span {
+    color: var(--amarillo);
+}
+
+.hero-tema p {
+    max-width: 520px;
+    margin: 0 0 22px;
+    color: #d5dcea;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips span {
+    padding: 6px 12px;
+    border: 1px solid #ffffff33;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #e6ecf7;
+}
+
+.hero-simbolo {
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffffff0d;
+    border: 1px solid #ffffff1f;
+    font: 800 80px 'Manrope', sans-serif;
+    color: var(--amarillo);
+}
+
+
+/* ---------- Índice rápido ---------- */
+
+.indice-tema {
+    position: sticky;
+    top: 72px;
+    z-index: 10;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--bordes);
+}
+
+.indice-tema .contenedor {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.indice-tema .contenedor::-webkit-scrollbar {
+    display: none;
+}
+
+.indice-tema a {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-secundario);
+}
+
+.indice-tema a:hover,
+.indice-tema a.activo {
+    background: var(--acento-suave);
+    color: var(--acento-oscuro);
+}
+
+
+/* ---------- Introducción y conceptos ---------- */
+
+.texto-intro {
+    max-width: 760px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 26px;
+}
+
+.tarjeta-info,
+.tarjeta-concepto,
+.tarjeta-formula,
+.dato {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.claro .tarjeta-concepto,
+.claro .tarjeta-formula {
+    background: var(--fondo);
+}
+
+.icono-info {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--acento-suave);
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-info h3,
+.tarjeta-concepto h3,
+.dato h3 {
+    font: 800 17px 'Manrope', sans-serif;
+    margin: 0 0 8px;
+}
+
+.tarjeta-info p,
+.tarjeta-concepto p,
+.dato p,
+.tarjeta-formula p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.tarjeta-concepto {
+    border-top: 3px solid var(--acento);
+}
+
+.tarjeta-concepto small {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--bordes);
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ---------- Fórmulas ---------- */
+
+.mini-etiqueta {
+    display: block;
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.14em;
+    color: var(--acento);
+    margin-bottom: 10px;
+}
+
+.mini-etiqueta.claro {
+    color: var(--amarillo);
+}
+
+.formula-caja {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+    font: 700 19px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+}
+
+.fraccion {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.fraccion > span:first-child {
+    padding: 0 8px 3px;
+    border-bottom: 2px solid currentColor;
+}
+
+.fraccion > span:last-child {
+    padding: 3px 8px 0;
+}
+
+.formulas {
+    margin-bottom: 24px;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+th {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    text-align: left;
+    font: 700 13px 'Manrope', sans-serif;
+    padding: 12px 14px;
+}
+
+td {
+    padding: 11px 14px;
+    border-top: 1px solid var(--bordes);
+    color: var(--texto);
+}
+
+.tabla-simbolos td:first-child {
+    font-weight: 700;
+    color: var(--acento-oscuro);
+    white-space: nowrap;
+}
+
+.nota-tabla {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
+
+/* ---------- Recursos visuales ---------- */
+
+.figura {
+    margin: 0;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.figura svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.figura figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+.svg-eje   { stroke: #9aa3b4; stroke-width: 2; }
+.svg-real  { fill: var(--azul-noche); }
+.svg-aprox { fill: var(--acento); }
+.svg-llave { stroke: var(--acento); stroke-width: 2; fill: none; }
+.svg-num   { font: 800 18px 'Manrope', sans-serif; fill: var(--texto); }
+.svg-etq   { font: 600 13px 'Poppins', sans-serif; fill: var(--texto-secundario); }
+
+
+/* ---------- Ejemplos resueltos ---------- */
+
+.ejemplo {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.ejemplo-cab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ejemplo-cab span {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.12em;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.ejemplo-cab h3 {
+    font: 800 20px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.enunciado {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.pasos li {
+    min-width: 0;
+    counter-increment: paso;
+    position: relative;
+    padding: 12px 14px 12px 52px;
+    background: var(--fondo);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 12px 'Manrope', sans-serif;
+}
+
+.caso h4 {
+    font: 800 16px 'Manrope', sans-serif;
+    margin: 0 0 10px;
+    color: var(--acento-oscuro);
+}
+
+.conclusion {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ---------- Datos importantes ---------- */
+
+.dato ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.dato-alerta {
+    background: var(--acento-suave);
+    border-color: transparent;
+}
+
+/* ---------- Herramienta Calculadora ---------- */
+
+.panel-oscuro {
+    background: var(--azul-secundario);
+    color: var(--blanco);
+    border-radius: 20px;
+    padding: 36px 5%;
+    display: block;
+}
+
+.contenido-herramienta {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.texto-herramienta {
+    text-align: left;
+}
+
+.texto-herramienta h2 {
+    font: 800 30px 'Manrope', sans-serif;
+    margin: 15px 0;
+}
+
+.texto-herramienta p {
+    margin: 0 0 25px;
+    color: #bdc9df;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.imagen-herramienta {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.imagen-herramienta img {
+    width: 100%;
+    max-width: 380px;
+    height: 250px;
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 768px) {
+    .contenido-herramienta {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .imagen-herramienta {
+        justify-content: center;
+    }
+
+    .imagen-herramienta img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+}
+
+/* ---------- Evaluación y navegación entre temas ---------- */
+
+.caja-evaluacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    background: var(--acento-suave);
+    border-radius: 18px;
+    padding: 30px 5%;
+}
+
+.caja-evaluacion h2 {
+    font: 800 26px 'Manrope', sans-serif;
+    margin: 0 0 8px;
+}
+
+.caja-evaluacion p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.navegacion-temas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.siguiente-pendiente {
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.pie-tema {
+    padding: 26px;
+    text-align: center;
+    background: var(--azul-noche);
+    color: #93a3c2;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+
+/* ---------- Adaptación para tablets ---------- */
+
+@media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .panel-oscuro { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- Adaptación para celulares ---------- */
+
+@media (max-width: 650px) {
+
+    /* En celular la barra superior es más alta (2 filas), el índice baja */
+    .indice-tema { top: 98px; }
+
+    .bloque { padding: 44px 0; }
+
+    .hero-tema { padding: 44px 0; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-simbolo { display: none; }
+
+    .titulo-bloque h2 { font-size: 23px; }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 { grid-template-columns: minmax(0, 1fr); }
+
+    .ejemplo { padding: 18px; }
+    .caja-practica { padding: 18px; }
+
+    .practica-form { grid-template-columns: 1fr; }
+
+    .caja-evaluacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .formula-caja { font-size: 17px; }
+}
+
+
+/* ============================================
+   Extras de los temas 2, 3 y 4
+   ============================================ */
+
+.subtitulo { font: 800 18px 'Manrope', sans-serif; margin: 30px 0 14px; }
+.espacio-arriba { margin-top: 24px; }
+
+.nota-metodo {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+    margin: 12px 0;
+}
+
+.metodo-card {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-top: 4px solid var(--acento);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.metodo-card .pasos li { font-size: 13px; }
+
+.tarjeta-op {
+    background: var(--acento-suave);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.tarjeta-op span {
+    display: block;
+    font: 800 17px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+    margin-bottom: 6px;
+}
+
+.tarjeta-op p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+.pasos li .tabla-scroll { margin-top: 10px; }
+.pasos li small { color: var(--texto-secundario); }
+
+/* Tablas de iteraciones */
+.tabla-iter { font-size: 13px; }
+.tabla-iter th, .tabla-iter td {
+    text-align: right;
+    white-space: nowrap;
+    padding: 9px 12px;
+}
+.tabla-iter th:first-child, .tabla-iter td:first-child { text-align: center; }
+.tabla-iter td { font-family: 'Courier New', monospace; }
+.tabla-iter td.txt { font-family: 'Poppins', sans-serif; text-align: left; }
+.tabla-iter tr.ultima td { background: var(--acento-suave); font-weight: 700; }
+
+/* Matrices */
+.mat-linea { margin: 8px 0 4px; }
+
+.matriz {
+    display: inline-table;
+    vertical-align: middle;
+    width: auto;
+    margin: 4px 6px;
+    background: transparent;
+    border: none;
+    border-left: 2px solid var(--azul-noche);
+    border-right: 2px solid var(--azul-noche);
+    border-radius: 6px;
+    overflow: visible;
+    font-size: 14px;
+}
+
+.matriz td {
+    border-top: none;
+    padding: 3px 11px;
+    text-align: right;
+    font: 600 14px 'Manrope', sans-serif;
+    color: var(--texto);
+    white-space: nowrap;
+}
+
+.matriz td.aug {
+    border-left: 1.5px dashed var(--acento);
+    padding-left: 14px;
+}
+
+/* Gráficos SVG */
+.svg-marco   { fill: var(--blanco); stroke: var(--bordes); stroke-width: 1.5; }
+.svg-curva   { stroke: var(--acento); fill: none; stroke-width: 3; }
+.svg-tangente{ stroke: var(--azul-noche); fill: none; stroke-width: 2.5; }
+.svg-gruesa  { stroke-width: 8; opacity: 0.3; }
+.svg-guia    { stroke: var(--azul-noche); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.svg-barra   { fill: var(--acento); opacity: 0.85; }
+.svg-punto   { fill: var(--azul-noche); }
+
+/* Tema 4: tipos de matrices y LU */
+.grid-tipos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.tipo-matriz {
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+}
+
+.tipo-matriz h4 {
+    font: 800 13px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+    margin: 0 0 8px;
+}
+
+.tipo-matriz small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+.lu-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font: 800 22px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+}
+
+.flujo-lu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.flujo-lu span {
+    background: var(--acento-suave);
+    color: var(--acento-oscuro);
+    font: 700 14px 'Manrope', sans-serif;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.flujo-lu i { font-style: normal; color: var(--texto-secundario); }
+
+.como-usar code, .pasos li code {
+    font-family: 'Courier New', monospace;
+    background: #ffffff1f;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+
+/* ============================================
+   4. RECURSOS VISUALES - TIPOS DE MATRICES Y LU
+   ============================================ */
+
+#visual {
+    padding: 65px 0;
+    background: var(--blanco);
+}
+
+/* Título de sección */
+#visual .titulo-bloque {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+#visual .titulo-bloque h2 {
+    font: 800 28px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+    margin: 0;
+}
+
+/* Número de sección */
+#visual .num-bloque {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--acento);
+    color: var(--blanco);
+    border-radius: 50%;
+    font: 800 15px 'Manrope', sans-serif;
+}
+
+/* Cuadrícula de tipos de matrices */
+.grid-tipos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Tarjetas */
+.tipo-matriz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 15px;
+    padding: 20px 16px;
+    transition: all 0.25s ease;
+}
+
+.tipo-matriz:hover {
+    transform: translateY(-5px);
+    border-color: var(--acento);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* Nombre de cada matriz */
+.tipo-matriz h4 {
+    font: 800 15px 'Manrope', sans-serif;
+    color: var(--acento-oscuro);
+    margin: 0 0 15px;
+}
+
+/* Imágenes */
+.tipo-matriz img {
+    width: 100%;
+    max-width: 190px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 10px;
+}
+
+/* Descripción */
+.tipo-matriz small {
+    display: block;
+    font: 400 12px/1.7 'Poppins', sans-serif;
+    color: var(--texto-secundario);
+    margin-top: auto;
+}
+
+/* Nota de otros tipos */
+#visual .nota-tabla {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+#visual .nota-tabla b {
+    color: var(--acento-oscuro);
+}
+
+/* Subtítulo de factorización LU */
+#visual .subtitulo {
+    font: 800 21px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+    margin: 38px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--bordes);
+}
+
+/* Contenedor de imagen LU */
+#visual .figura.lu-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 220px;
+}
+
+/* Imagen de factorización */
+.lu-visual img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Flujo de pasos LU */
+.flujo-lu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 22px 0;
+    padding: 20px;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+}
+
+/* Fórmulas */
+.flujo-lu span {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--acento-suave);
+    border: 1px solid var(--acento);
+    border-radius: 9px;
+    color: var(--acento-oscuro);
+    font: 800 16px 'Manrope', sans-serif;
+}
+
+/* Flechas */
+.flujo-lu i {
+    font-style: normal;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--acento);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+    .grid-tipos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    #visual {
+        padding: 45px 0;
+    }
+
+    #visual .titulo-bloque h2 {
+        font-size: 23px;
+    }
+
+    .grid-tipos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .tipo-matriz {
+        padding: 14px 10px;
+    }
+
+    .tipo-matriz h4 {
+        font-size: 12px;
+    }
+
+    .tipo-matriz img {
+        height: 100px;
+    }
+
+    .tipo-matriz small {
+        font-size: 11px;
+    }
+
+    #visual .subtitulo {
+        font-size: 18px;
+    }
+
+    #visual .figura.lu-visual {
+        padding: 15px;
+        min-height: 150px;
+    }
+
+    .flujo-lu {
+        gap: 9px;
+        padding: 14px 8px;
+    }
+
+    .flujo-lu span {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .flujo-lu i {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+    .grid-tipos {
+        grid-template-columns: 1fr;
+    }
+
+    .flujo-lu {
+        flex-direction: column;
+    }
+
+    .flujo-lu i {
+        transform: rotate(90deg);
+    }
+}

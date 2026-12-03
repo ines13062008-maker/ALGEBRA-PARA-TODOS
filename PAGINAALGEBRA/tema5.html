@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>Tema 2: Interpolación y extrapolación | ÁLGEBRA PARA TODOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="temas-nuevos.css">
+</head>
+<body class="pagina-tema tema-ambar">
+
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio" aria-label="Ir al inicio">
+      <span class="simbolo-marca">∑</span><span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+        <div>
+          <span class="etiqueta-tema">TEMA 2</span>
+          <h1>Interpolación y <span>extrapolación</span></h1>
+          <p>Aprende a estimar valores desconocidos a partir de datos conocidos.</p>
+          <div class="chips"><span>Newton</span><span>Lagrange</span><span>Diferencias divididas</span></div>
+        </div>
+        <div class="hero-simbolo" aria-hidden="true">∿</div>
+      </div>
+    </section>
+
+    <nav class="indice-tema" aria-label="Contenido del tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#tipos">Tipos</a>
+        <a href="#newton">Newton</a>
+        <a href="#lagrange">Lagrange</a>
+        <a href="#interpretacion">Interpretación</a>
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#extra">Saber más</a>
+        <a href="#juego">Juego</a>
+      </div>
+    </nav>
+
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">1</span><h2>Introducción</h2></div>
+        <p class="texto">En un experimento o una tabla solo conocemos <strong>algunos puntos</strong>. ¿Cuánto vale la función entre ellos? ¿Y fuera de ellos? La interpolación y la extrapolación responden construyendo una función que describe los datos.</p>
+        <h3 class="subtitulo">🎯 Objetivos de aprendizaje</h3>
+        <div class="grid-3">
+          <div class="tarjeta-info"><div class="icono-info">🔍</div><h3>Distinguir</h3><p>Reconocer cuándo se interpola y cuándo se extrapola.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">🧮</div><h3>Construir</h3><p>Obtener polinomios con los métodos de Newton y Lagrange.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">⚖️</div><h3>Interpretar</h3><p>Juzgar qué tan confiable es una estimación.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="conceptos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">2</span><h2>Conceptos fundamentales</h2></div>
+        <div class="grid-2">
+          <div class="tarjeta-concepto">
+            <h3>Interpolación</h3>
+            <p>Estima un valor <b>dentro</b> del intervalo de los datos. En la interpolación polinómica se busca un polinomio de grado menor que <i>m</i> (el número de puntos, con abscisas distintas) que <b>pasa exactamente</b> por ellos.</p>
+            <small>Ej.: hay datos a las 14:00 y 16:00, y estimamos las 15:00.</small>
+          </div>
+          <div class="tarjeta-concepto">
+            <h3>Extrapolación</h3>
+            <p>Estima un valor <b>fuera</b> del intervalo de los datos. Supone que el comportamiento observado continúa igual, algo que no siempre ocurre.</p>
+            <small>Ej.: con los mismos datos, estimar las 19:00.</small>
+          </div>
+        </div>
+
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Característica</th><th>Interpolación</th><th>Extrapolación</th></tr></thead>
+            <tbody>
+              <tr><td><b>Ubicación de x</b></td><td>x<sub>mín</sub> ≤ x ≤ x<sub>máx</sub></td><td>x &lt; x<sub>mín</sub> o x &gt; x<sub>máx</sub></td></tr>
+              <tr><td><b>Confiabilidad</b></td><td>Generalmente mayor</td><td>Menor; empeora al alejarse</td></tr>
+              <tr><td><b>Uso típico</b></td><td>Completar datos faltantes</td><td>Pronosticar o proyectar</td></tr>
+              <tr><td><b>Supuesto</b></td><td>La función es suave entre puntos</td><td>La tendencia se mantiene</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figura ancha"><svg viewBox="0 0 640 320" role="img" aria-label="Zonas de interpolación y extrapolación"><rect x="185.0" y="20" width="290.0" height="270" class="svg-zona"/><line x1="40.0" y1="20" x2="40.0" y2="290" class="svg-guia"/><text x="40.0" y="308" text-anchor="middle" class="svg-etq">0</text><line x1="112.5" y1="20" x2="112.5" y2="290" class="svg-guia"/><text x="112.5" y="308" text-anchor="middle" class="svg-etq">1</text><line x1="185.0" y1="20" x2="185.0" y2="290" class="svg-guia"/><text x="185.0" y="308" text-anchor="middle" class="svg-etq">2</text><line x1="257.5" y1="20" x2="257.5" y2="290" class="svg-guia"/><text x="257.5" y="308" text-anchor="middle" class="svg-etq">3</text><line x1="330.0" y1="20" x2="330.0" y2="290" class="svg-guia"/><text x="330.0" y="308" text-anchor="middle" class="svg-etq">4</text><line x1="402.5" y1="20" x2="402.5" y2="290" class="svg-guia"/><text x="402.5" y="308" text-anchor="middle" class="svg-etq">5</text><line x1="475.0" y1="20" x2="475.0" y2="290" class="svg-guia"/><text x="475.0" y="308" text-anchor="middle" class="svg-etq">6</text><line x1="547.5" y1="20" x2="547.5" y2="290" class="svg-guia"/><text x="547.5" y="308" text-anchor="middle" class="svg-etq">7</text><line x1="620.0" y1="20" x2="620.0" y2="290" class="svg-guia"/><text x="620.0" y="308" text-anchor="middle" class="svg-etq">8</text><line x1="40" y1="290.0" x2="620" y2="290.0" class="svg-eje"/><line x1="40.0" y1="20" x2="40.0" y2="290" class="svg-eje"/><path d="M185.0 254.0 L189.8 253.1 L194.7 252.1 L199.5 251.2 L204.3 250.2 L209.2 249.1 L214.0 248.1 L218.8 247.0 L223.7 245.8 L228.5 244.7 L233.3 243.5 L238.2 242.3 L243.0 241.0 L247.8 239.8 L252.7 238.5 L257.5 237.1 L262.3 235.8 L267.2 234.4 L272.0 232.9 L276.8 231.5 L281.7 230.0 L286.5 228.5 L291.3 226.9 L296.2 225.4 L301.0 223.8 L305.8 222.1 L310.7 220.5 L315.5 218.8 L320.3 217.0 L325.2 215.3 L330.0 213.5 L334.8 211.7 L339.7 209.8 L344.5 208.0 L349.3 206.1 L354.2 204.1 L359.0 202.2 L363.8 200.2 L368.7 198.1 L373.5 196.1 L378.3 194.0 L383.2 191.9 L388.0 189.7 L392.8 187.6 L397.7 185.4 L402.5 183.1 L407.3 180.9 L412.2 178.6 L417.0 176.2 L421.8 173.9 L426.7 171.5 L431.5 169.1 L436.3 166.6 L441.2 164.2 L446.0 161.7 L450.8 159.1 L455.7 156.6 L460.5 154.0 L465.3 151.3 L470.2 148.7 L475.0 146.0" class="svg-curva"/><path d="M40.0 267.5 L42.4 267.5 L44.8 267.5 L47.2 267.5 L49.7 267.4 L52.1 267.4 L54.5 267.4 L56.9 267.3 L59.3 267.3 L61.8 267.2 L64.2 267.1 L66.6 267.0 L69.0 267.0 L71.4 266.9 L73.8 266.8 L76.2 266.7 L78.7 266.5 L81.1 266.4 L83.5 266.3 L85.9 266.1 L88.3 266.0 L90.8 265.8 L93.2 265.7 L95.6 265.5 L98.0 265.3 L100.4 265.2 L102.8 265.0 L105.2 264.8 L107.7 264.6 L110.1 264.3 L112.5 264.1 L114.9 263.9 L117.3 263.7 L119.8 263.4 L122.2 263.2 L124.6 262.9 L127.0 262.6 L129.4 262.4 L131.8 262.1 L134.2 261.8 L136.7 261.5 L139.1 261.2 L141.5 260.9 L143.9 260.6 L146.3 260.2 L148.8 259.9 L151.2 259.6 L153.6 259.2 L156.0 258.9 L158.4 258.5 L160.8 258.1 L163.2 257.7 L165.7 257.4 L168.1 257.0 L170.5 256.6 L172.9 256.2 L175.3 255.7 L177.8 255.3 L180.2 254.9 L182.6 254.4 L185.0 254.0" class="svg-curva extra"/><path d="M475.0 146.0 L477.4 144.6 L479.8 143.3 L482.2 141.9 L484.7 140.5 L487.1 139.2 L489.5 137.8 L491.9 136.4 L494.3 135.0 L496.8 133.5 L499.2 132.1 L501.6 130.7 L504.0 129.3 L506.4 127.8 L508.8 126.4 L511.2 124.9 L513.7 123.4 L516.1 122.0 L518.5 120.5 L520.9 119.0 L523.3 117.5 L525.8 116.0 L528.2 114.5 L530.6 113.0 L533.0 111.4 L535.4 109.9 L537.8 108.4 L540.2 106.8 L542.7 105.3 L545.1 103.7 L547.5 102.1 L549.9 100.5 L552.3 99.0 L554.8 97.4 L557.2 95.8 L559.6 94.2 L562.0 92.5 L564.4 90.9 L566.8 89.3 L569.2 87.6 L571.7 86.0 L574.1 84.3 L576.5 82.7 L578.9 81.0 L581.3 79.3 L583.8 77.7 L586.2 76.0 L588.6 74.3 L591.0 72.6 L593.4 70.8 L595.8 69.1 L598.2 67.4 L600.7 65.7 L603.1 63.9 L605.5 62.2 L607.9 60.4 L610.3 58.6 L612.8 56.9 L615.2 55.1 L617.6 53.3 L620.0 51.5" class="svg-curva extra"/><text x="330.0" y="36" text-anchor="middle" class="svg-etq">Interpolación</text><text x="112.5" y="36" text-anchor="middle" class="svg-etq">Extrapolación</text><text x="547.5" y="36" text-anchor="middle" class="svg-etq">Extrapolación</text><circle cx="185.0" cy="254.0" r="7" class="svg-real"/><circle cx="257.5" cy="237.1" r="7" class="svg-real"/><circle cx="330.0" cy="213.5" r="7" class="svg-real"/><circle cx="402.5" cy="183.1" r="7" class="svg-real"/><circle cx="475.0" cy="146.0" r="7" class="svg-real"/></svg><figcaption>Línea continua: entre los datos (interpolación). Línea punteada: fuera de ellos (extrapolación).</figcaption></figure>
+
+        <p class="conclusion"><b>Interpolación frente a aproximación (ajuste):</b> el polinomio de interpolación pasa por todos los puntos conocidos; una curva de ajuste, como la de mínimos cuadrados, pasa cerca de ellos sin estar obligada a tocarlos.</p>
+      </div>
+    </section>
+
+    <section class="bloque" id="tipos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">3</span><h2>Tipos de interpolación</h2></div>
+        <div class="grid-4">
+          <div class="dato"><h3>Lineal</h3><p>Une 2 puntos con una recta (grado 1).</p></div>
+          <div class="dato"><h3>Cuadrática</h3><p>Usa 3 puntos y una parábola (grado ≤ 2).</p></div>
+          <div class="dato"><h3>Polinómica</h3><p>Con n+1 puntos, grado ≤ n. Métodos de Newton y Lagrange.</p></div>
+          <div class="dato"><h3>Por tramos</h3><p>Polinomios pequeños en cada intervalo, como los <i>splines</i>.</p></div>
+        </div>
+
+        <h3 class="subtitulo">Interpolación lineal</h3>
+        <div class="formula-caja centrada">y = y<sub>0</sub> + <span class="fraccion"><span>y<sub>1</sub> − y<sub>0</sub></span><span>x<sub>1</sub> − x<sub>0</sub></span></span> (x − x<sub>0</sub>)</div>
+        <p class="texto">(x<sub>0</sub>, y<sub>0</sub>) y (x<sub>1</sub>, y<sub>1</sub>) son los puntos conocidos, <b>x</b> es el valor consultado e <b>y</b> la estimación. La fracción es la pendiente de la recta.</p>
+
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 1</span><h3>La temperatura</h3></header>
+          <p class="enunciado">A las 14 h había <b>20 °C</b> y a las 16 h, <b>26 °C</b>. Estima la temperatura a las 15 h.</p>
+          <ol class="pasos">
+            <li><strong>Datos.</strong><br>(14, 20) y (16, 26); x = 15</li>
+            <li><strong>Pendiente.</strong><br>(26 − 20) / (16 − 14) = 3 °C por hora</li>
+            <li><strong>Sustituimos.</strong><br>y = 20 + 3(15 − 14) = <b>23 °C</b></li>
+            <li><strong>Interpretación.</strong><br>Es una estimación razonable si la temperatura subió de forma casi uniforme.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="newton">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">4</span><h2>Polinomio de interpolación de Newton</h2></div>
+        <div class="formula-caja">f<sub>n</sub>(x) = b<sub>0</sub> + b<sub>1</sub>(x−x<sub>0</sub>) + b<sub>2</sub>(x−x<sub>0</sub>)(x−x<sub>1</sub>) + ⋯ + b<sub>n</sub>(x−x<sub>0</sub>)(x−x<sub>1</sub>)⋯(x−x<sub>n−1</sub>)</div>
+        <p class="texto">Los coeficientes <b>b<sub>i</sub></b> son <b>diferencias divididas</b>:</p>
+        <div class="formula-caja">b<sub>0</sub> = f[x<sub>0</sub>] &nbsp;·&nbsp; b<sub>1</sub> = f[x<sub>1</sub>, x<sub>0</sub>] &nbsp;·&nbsp; b<sub>2</sub> = f[x<sub>2</sub>, x<sub>1</sub>, x<sub>0</sub>] &nbsp;·&nbsp; … &nbsp;·&nbsp; b<sub>n</sub> = f[x<sub>n</sub>, …, x<sub>1</sub>, x<sub>0</sub>]</div>
+        <div class="grid-2">
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">ORDEN UNO</span>
+            <div class="formula-caja">f[x<sub>i</sub>, x<sub>j</sub>] = <span class="fraccion"><span>f(x<sub>i</sub>) − f(x<sub>j</sub>)</span><span>x<sub>i</sub> − x<sub>j</sub></span></span></div>
+          </article>
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">ORDEN DOS</span>
+            <div class="formula-caja">f[x<sub>i</sub>, x<sub>j</sub>, x<sub>k</sub>] = <span class="fraccion"><span>f[x<sub>i</sub>, x<sub>j</sub>] − f[x<sub>j</sub>, x<sub>k</sub>]</span><span>x<sub>i</sub> − x<sub>k</sub></span></span></div>
+          </article>
+        </div>
+        <p class="texto"><b>Elementos:</b> x<sub>i</sub> son las abscisas conocidas, f(x<sub>i</sub>) sus valores, n el grado máximo y x el punto donde evaluamos.</p>
+
+        <h3 class="subtitulo">Cómo se forma la tabla</h3>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>x</th><th>f(x)</th><th>1.ª diferencia</th><th>2.ª diferencia</th><th>3.ª diferencia</th></tr></thead>
+            <tbody>
+              <tr><td>x<sub>0</sub></td><td>f(x<sub>0</sub>)</td><td>f[x<sub>1</sub>,x<sub>0</sub>] = b<sub>1</sub></td><td>f[x<sub>2</sub>,x<sub>1</sub>,x<sub>0</sub>] = b<sub>2</sub></td><td>f[x<sub>3</sub>,x<sub>2</sub>,x<sub>1</sub>,x<sub>0</sub>] = b<sub>3</sub></td></tr>
+              <tr><td>x<sub>1</sub></td><td>f(x<sub>1</sub>)</td><td>f[x<sub>2</sub>,x<sub>1</sub>]</td><td>f[x<sub>3</sub>,x<sub>2</sub>,x<sub>1</sub>]</td><td></td></tr>
+              <tr><td>x<sub>2</sub></td><td>f(x<sub>2</sub>)</td><td>f[x<sub>3</sub>,x<sub>2</sub>]</td><td></td><td></td></tr>
+              <tr><td>x<sub>3</sub></td><td>f(x<sub>3</sub>)</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="ejemplo separado">
+          <header class="ejemplo-cab"><span>EJEMPLO 2</span><h3>Newton con tres puntos</h3></header>
+          <p class="enunciado">Obtén el polinomio que pasa por <b>(1, 2)</b>, <b>(0, 4)</b> y <b>(−3, −2)</b> y compruébalo graficando.</p>
+          <ol class="pasos">
+            <li><strong>Datos.</strong> Hay N = 3 puntos, por lo que el grado es como máximo 2.<br>x<sub>0</sub> = 1, f(x<sub>0</sub>) = 2 · x<sub>1</sub> = 0, f(x<sub>1</sub>) = 4 · x<sub>2</sub> = −3, f(x<sub>2</sub>) = −2</li>
+            <li><strong>Primeras diferencias.</strong><br>f[x<sub>1</sub>,x<sub>0</sub>] = (4 − 2)/(0 − 1) = <b>−2</b><br>f[x<sub>2</sub>,x<sub>1</sub>] = (−2 − 4)/(−3 − 0) = <b>2</b></li>
+            <li><strong>Segunda diferencia.</strong><br>f[x<sub>2</sub>,x<sub>1</sub>,x<sub>0</sub>] = (2 − (−2))/(−3 − 1) = <b>−1</b></li>
+            <li><strong>Coeficientes.</strong><br>b<sub>0</sub> = 2 · b<sub>1</sub> = −2 · b<sub>2</sub> = −1</li>
+            <li><strong>Armamos el polinomio.</strong><br>P(x) = 2 − 2(x − 1) − 1(x − 1)(x − 0)</li>
+            <li><strong>Simplificamos.</strong><br><b>P(x) = −x² − x + 4</b></li>
+            <li><strong>Comprobación.</strong><br>P(1) = 2 · P(0) = 4 · P(−3) = −2 ✔</li>
+          </ol>
+          <figure class="figura ancha"><svg viewBox="0 0 640 320" role="img" aria-label="Parábola de Newton"><line x1="40.0" y1="20" x2="40.0" y2="290" class="svg-guia"/><text x="40.0" y="308" text-anchor="middle" class="svg-etq">-4</text><line x1="122.9" y1="20" x2="122.9" y2="290" class="svg-guia"/><text x="122.9" y="308" text-anchor="middle" class="svg-etq">-3</text><line x1="205.7" y1="20" x2="205.7" y2="290" class="svg-guia"/><text x="205.7" y="308" text-anchor="middle" class="svg-etq">-2</text><line x1="288.6" y1="20" x2="288.6" y2="290" class="svg-guia"/><text x="288.6" y="308" text-anchor="middle" class="svg-etq">-1</text><line x1="371.4" y1="20" x2="371.4" y2="290" class="svg-guia"/><text x="371.4" y="308" text-anchor="middle" class="svg-etq">0</text><line x1="454.3" y1="20" x2="454.3" y2="290" class="svg-guia"/><text x="454.3" y="308" text-anchor="middle" class="svg-etq">1</text><line x1="537.1" y1="20" x2="537.1" y2="290" class="svg-guia"/><text x="537.1" y="308" text-anchor="middle" class="svg-etq">2</text><line x1="620.0" y1="20" x2="620.0" y2="290" class="svg-guia"/><text x="620.0" y="308" text-anchor="middle" class="svg-etq">3</text><line x1="40" y1="128.0" x2="620" y2="128.0" class="svg-eje"/><line x1="371.4" y1="20" x2="371.4" y2="290" class="svg-eje"/><path d="M40.0 272.0 L49.7 257.5 L59.3 243.6 L69.0 230.1 L78.7 217.1 L88.3 204.6 L98.0 192.6 L107.7 181.1 L117.3 170.1 L127.0 159.5 L136.7 149.5 L146.3 139.9 L156.0 130.9 L165.7 122.3 L175.3 114.2 L185.0 106.6 L194.7 99.5 L204.3 92.9 L214.0 86.8 L223.7 81.1 L233.3 76.0 L243.0 71.3 L252.7 67.2 L262.3 63.5 L272.0 60.3 L281.7 57.6 L291.3 55.4 L301.0 53.7 L310.7 52.5 L320.3 51.7 L330.0 51.5 L339.7 51.7 L349.3 52.5 L359.0 53.7 L368.7 55.4 L378.3 57.6 L388.0 60.3 L397.7 63.5 L407.3 67.2 L417.0 71.3 L426.7 76.0 L436.3 81.1 L446.0 86.8 L455.7 92.9 L465.3 99.5 L475.0 106.6 L484.7 114.2 L494.3 122.3 L504.0 130.9 L513.7 139.9 L523.3 149.5 L533.0 159.5 L542.7 170.1 L552.3 181.1 L562.0 192.6 L571.7 204.6 L581.3 217.1 L591.0 230.1 L600.7 243.6 L610.3 257.5 L620.0 272.0" class="svg-curva"/><circle cx="454.3" cy="92.0" r="7" class="svg-real"/><text x="464.3" y="82.0" class="svg-etq">(1, 2)</text><circle cx="371.4" cy="56.0" r="7" class="svg-real"/><text x="381.4" y="46.0" class="svg-etq">(0, 4)</text><circle cx="122.9" cy="164.0" r="7" class="svg-real"/><text x="132.9" y="154.0" class="svg-etq">(-3, -2)</text></svg><figcaption>P(x) = −x² − x + 4 pasa por los tres puntos.</figcaption></figure>
+        </article>
+        <p class="conclusion"><b>Nota de notación:</b> en algunos apuntes los coeficientes se llaman a<sub>0</sub>, a<sub>1</sub>, … en lugar de b<sub>i</sub>. Con N puntos, el último término es a<sub>N−1</sub>(x−x<sub>0</sub>)⋯(x−x<sub>N−2</sub>).</p>
+      </div>
+    </section>
+
+    <section class="bloque" id="lagrange">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">5</span><h2>Polinomios de interpolación de Lagrange</h2></div>
+        <p class="texto">Es en esencia una reformulación del polinomio de Newton que permite una presentación más sintética. No necesita tabla de diferencias.</p>
+        <div class="grid-2">
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">FORMA GENERAL</span>
+            <div class="formula-caja">P<sub>n</sub>(x) = Σ<sub>i=0</sub><sup>n</sup> L<sub>i</sub>(x) f(x<sub>i</sub>)</div>
+            <p>Σ indica que se suman los términos desde i = 0 hasta n.</p>
+          </article>
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">POLINOMIOS BASE</span>
+            <div class="formula-caja">L<sub>i</sub>(x) = Π<sub>j=0, j≠i</sub><sup>n</sup> <span class="fraccion"><span>x − x<sub>j</sub></span><span>x<sub>i</sub> − x<sub>j</sub></span></span></div>
+            <p>Π indica producto. L<sub>i</sub> vale 1 en x<sub>i</sub> y 0 en los demás puntos.</p>
+          </article>
+        </div>
+        <h3 class="subtitulo">Caso de grado 3</h3>
+        <div class="formula-caja">P<sub>3</sub>(x) = L<sub>0</sub>(x)f(x<sub>0</sub>) + L<sub>1</sub>(x)f(x<sub>1</sub>) + L<sub>2</sub>(x)f(x<sub>2</sub>) + L<sub>3</sub>(x)f(x<sub>3</sub>)</div>
+        <div class="formula-caja">L<sub>0</sub>(x) = <span class="fraccion"><span>(x−x<sub>1</sub>)(x−x<sub>2</sub>)(x−x<sub>3</sub>)</span><span>(x<sub>0</sub>−x<sub>1</sub>)(x<sub>0</sub>−x<sub>2</sub>)(x<sub>0</sub>−x<sub>3</sub>)</span></span></div>
+        <p class="texto">L<sub>1</sub>, L<sub>2</sub> y L<sub>3</sub> se forman igual, omitiendo cada vez el punto que corresponde al subíndice.</p>
+
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 3</span><h3>Lagrange con tres puntos</h3></header>
+          <p class="enunciado">Encuentra el polinomio que interpola <b>P0(0, 1)</b>, <b>P1(1, 3)</b> y <b>P2(2, 0)</b> y compruébalo graficando.</p>
+          <ol class="pasos">
+            <li><strong>L<sub>0</sub>(x)</strong> = (x−1)(x−2) / [(0−1)(0−2)] = (x² − 3x + 2)/2</li>
+            <li><strong>L<sub>1</sub>(x)</strong> = (x−0)(x−2) / [(1−0)(1−2)] = −x² + 2x</li>
+            <li><strong>L<sub>2</sub>(x)</strong> = (x−0)(x−1) / [(2−0)(2−1)] = (x² − x)/2</li>
+            <li><strong>Combinamos.</strong><br>P(x) = 1·L<sub>0</sub> + 3·L<sub>1</sub> + 0·L<sub>2</sub></li>
+            <li><strong>Simplificamos.</strong><br><b>P(x) = −2.5x² + 4.5x + 1</b></li>
+            <li><strong>Comprobación.</strong><br>P(0) = 1 · P(1) = 3 · P(2) = 0 ✔</li>
+          </ol>
+          <figure class="figura ancha"><svg viewBox="0 0 640 320" role="img" aria-label="Parábola de Lagrange"><line x1="136.7" y1="20" x2="136.7" y2="290" class="svg-guia"/><text x="136.7" y="308" text-anchor="middle" class="svg-etq">0</text><line x1="330.0" y1="20" x2="330.0" y2="290" class="svg-guia"/><text x="330.0" y="308" text-anchor="middle" class="svg-etq">1</text><line x1="523.3" y1="20" x2="523.3" y2="290" class="svg-guia"/><text x="523.3" y="308" text-anchor="middle" class="svg-etq">2</text><line x1="40" y1="155.0" x2="620" y2="155.0" class="svg-eje"/><line x1="136.7" y1="20" x2="136.7" y2="290" class="svg-eje"/><path d="M40.0 218.3 L49.7 206.7 L59.3 195.5 L69.0 184.7 L78.7 174.4 L88.3 164.5 L98.0 155.0 L107.7 145.9 L117.3 137.3 L127.0 129.1 L136.7 121.2 L146.3 113.9 L156.0 106.9 L165.7 100.4 L175.3 94.2 L185.0 88.6 L194.7 83.3 L204.3 78.4 L214.0 74.0 L223.7 70.0 L233.3 66.4 L243.0 63.2 L252.7 60.5 L262.3 58.2 L272.0 56.3 L281.7 54.8 L291.3 53.8 L301.0 53.1 L310.7 52.9 L320.3 53.1 L330.0 53.8 L339.7 54.8 L349.3 56.3 L359.0 58.2 L368.7 60.5 L378.3 63.2 L388.0 66.4 L397.7 70.0 L407.3 74.0 L417.0 78.4 L426.7 83.3 L436.3 88.6 L446.0 94.2 L455.7 100.4 L465.3 106.9 L475.0 113.9 L484.7 121.2 L494.3 129.1 L504.0 137.3 L513.7 145.9 L523.3 155.0 L533.0 164.5 L542.7 174.4 L552.3 184.7 L562.0 195.5 L571.7 206.7 L581.3 218.3 L591.0 230.3 L600.7 242.8 L610.3 255.6 L620.0 268.9" class="svg-curva"/><circle cx="136.7" cy="121.2" r="7" class="svg-real"/><text x="146.7" y="111.2" class="svg-etq">(0, 1)</text><circle cx="330.0" cy="53.8" r="7" class="svg-real"/><text x="340.0" y="43.8" class="svg-etq">(1, 3)</text><circle cx="523.3" cy="155.0" r="7" class="svg-real"/><text x="533.3" y="145.0" class="svg-etq">(2, 0)</text></svg><figcaption>P(x) = −2.5x² + 4.5x + 1 pasa por P0, P1 y P2.</figcaption></figure>
+        </article>
+
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Método</th><th>Ventajas</th><th>Limitaciones</th></tr></thead>
+            <tbody>
+              <tr><td><b>Lineal</b></td><td>Rápida y sencilla</td><td>No representa curvaturas</td></tr>
+              <tr><td><b>Newton</b></td><td>Al añadir un punto se aprovechan los cálculos previos</td><td>Requiere construir la tabla</td></tr>
+              <tr><td><b>Lagrange</b></td><td>Fórmula directa y ordenada</td><td>En su forma clásica, un punto nuevo obliga a recalcular los L<sub>i</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="conclusion">Con los mismos puntos (abscisas distintas), Newton y Lagrange dan <b>el mismo polinomio</b>: solo cambia la forma de escribirlo.</p>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="interpretacion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">6</span><h2>Interpretación de resultados</h2></div>
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 4</span><h3>Un mismo polinomio, dos usos</h3></header>
+          <p class="enunciado">Usa P(x) = −2.5x² + 4.5x + 1, construido con datos entre x = 0 y x = 2.</p>
+          <div class="grid-2">
+            <div class="caso"><h4>x = 1.5 (interpolación)</h4><p>P(1.5) = −5.625 + 6.75 + 1 = <b>2.125</b></p><p>Está dentro de los datos.</p></div>
+            <div class="caso"><h4>x = 3 (extrapolación)</h4><p>P(3) = −22.5 + 13.5 + 1 = <b>−8</b></p><p>Está fuera: si la magnitud no puede ser negativa, el resultado no tiene sentido.</p></div>
+          </div>
+        </article>
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 5</span><h3>Medimos el error (conexión con el Tema 1)</h3></header>
+          <p class="enunciado">Aproxima √x con la recta que pasa por (4, 2) y (9, 3): y = 2 + (x − 4)/5.</p>
+          <div class="tabla-scroll">
+            <table>
+              <thead><tr><th>x</th><th>Tipo</th><th>Estimado</th><th>Real</th><th>Error porcentual</th></tr></thead>
+              <tbody>
+                <tr><td>6</td><td>Interpolación</td><td>2.4</td><td>≈ 2.4495</td><td>≈ 2.02 %</td></tr>
+                <tr><td>16</td><td>Extrapolación</td><td>4.4</td><td>4</td><td>10 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="conclusion">En este caso, extrapolar lejos produjo un error mucho mayor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque" id="aplicaciones">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">7</span><h2>Importancia y aplicaciones</h2></div>
+        <p class="texto">Permiten reconstruir funciones, completar tablas y tomar decisiones cuando medir todos los valores es costoso o imposible.</p>
+        <div class="grid-3">
+          <div class="tarjeta-info"><div class="icono-info">🏗️</div><h3>Ingeniería</h3><p>Tablas de propiedades de materiales, calibración de sensores y perfiles de terreno.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">📐</div><h3>Matemáticas</h3><p>Base de la integración y derivación numérica.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">🌦️</div><h3>Clima</h3><p>Estimar temperaturas entre mediciones o estaciones.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">🖼️</div><h3>Imágenes</h3><p>Calcular píxeles nuevos al ampliar una fotografía.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">📈</div><h3>Economía</h3><p>Proyectar ventas a corto plazo (extrapolación).</p></div>
+          <div class="tarjeta-info"><div class="icono-info">👥</div><h3>Población</h3><p>Estimar años entre censos o proyectar el siguiente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="extra">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">8</span><h2>Conocimientos adicionales</h2></div>
+        <div class="grid-3">
+          <div class="dato"><h3>📉 Fenómeno de Runge</h3><p>Un polinomio de grado alto con puntos equiespaciados puede oscilar mucho cerca de los extremos. Más grado no siempre es mejor.</p></div>
+          <div class="dato dato-alerta"><h3>⚠️ Errores frecuentes</h3><ul><li>Equivocar signos al restar negativos.</li><li>Incluir j = i en Lagrange.</li><li>Repetir un valor de x.</li><li>Confiar en una extrapolación lejana.</li></ul></div>
+          <div class="dato"><h3>💡 Consejo</h3><p>Siempre sustituye los puntos originales en tu polinomio para comprobarlo.</p></div>
+        </div>
+        <h3 class="subtitulo">Error teórico de la interpolación</h3>
+        <div class="formula-caja centrada">f(x) − P<sub>n</sub>(x) = <span class="fraccion"><span>f<sup>(n+1)</sup>(ξ)</span><span>(n+1)!</span></span> (x−x<sub>0</sub>)(x−x<sub>1</sub>)⋯(x−x<sub>n</sub>)</div>
+        <p class="texto">Vale si f tiene n+1 derivadas continuas; ξ es un punto desconocido del intervalo que contiene a x y a los datos.</p>
+      </div>
+    </section>
+
+    <section class="bloque" id="juego">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">9</span><h2>Juego: pon a prueba lo aprendido</h2></div>
+        <div class="juego">
+          <div class="juego-inicio" data-j="inicio">
+            <h3>10 preguntas sobre interpolación y extrapolación</h3>
+            <p>Recibirás una explicación después de cada respuesta.</p>
+            <button type="button" class="btn-juego" data-j="iniciar">INICIAR</button>
+          </div>
+          <div data-j="partida" hidden>
+            <small data-j="contador"></small>
+            <div class="barra-progreso"><div data-j="barra"></div></div>
+            <h3 data-j="pregunta"></h3>
+            <div class="juego-opciones" data-j="opciones"></div>
+            <p class="juego-retro" data-j="retro" aria-live="polite"></p>
+            <button type="button" class="btn-juego" data-j="siguiente" hidden>Siguiente</button>
+          </div>
+          <div class="juego-final" data-j="final" hidden>
+            <h3>Tu puntuación final</h3>
+            <p class="puntaje" data-j="puntaje"></p>
+            <p data-j="mensaje"></p>
+            <button type="button" class="btn-juego" data-j="repetir">Volver a jugar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-tema">ÁLGEBRA PARA TODOS</footer>
+
+  <script>
+  window.PREGUNTAS = [
+    ["¿Qué hace la interpolación?", ["Estima valores dentro del intervalo de datos", "Estima valores solo fuera del intervalo", "Elimina datos erróneos", "Calcula únicamente el error absoluto"], "Interpolar es estimar entre los datos conocidos."],
+    ["Con datos desde x = 2 hasta x = 8, estimar en x = 11 es:", ["Extrapolación", "Interpolación", "Redondeo", "Factorización"], "11 está fuera del intervalo [2, 8]."],
+    ["Con 4 puntos de abscisas distintas, el polinomio tiene grado como máximo:", ["3", "4", "5", "2"], "Con m puntos el grado es menor que m."],
+    ["En Newton, ¿cuánto vale b₀?", ["f(x₀)", "x₀", "0", "f(x₁) − f(x₀)"], "El primer coeficiente es el valor de la función en x₀."],
+    ["La diferencia dividida de (1, 2) y (0, 4) es:", ["−2", "2", "6", "−6"], "(4 − 2)/(0 − 1) = −2."],
+    ["El polinomio de Newton para (1,2), (0,4) y (−3,−2) es:", ["−x² − x + 4", "x² − x + 4", "−x² + x + 2", "−2x + 4"], "Cumple los tres puntos."],
+    ["En Lagrange, ¿cuánto vale Lᵢ(xⱼ) si j ≠ i?", ["0", "1", "f(xⱼ)", "xᵢ"], "Cada polinomio base se anula en los otros puntos."],
+    ["Para (0,1), (1,3) y (2,0), ¿cuánto vale P(1.5)?", ["2.125", "1.5", "−8", "3"], "P(1.5) = −2.5(2.25) + 4.5(1.5) + 1 = 2.125."],
+    ["¿Qué ventaja tiene Newton al agregar un punto nuevo?", ["Aprovecha los coeficientes ya calculados", "Reduce siempre el grado", "Elimina todo error", "No necesita el nuevo valor"], "Solo se amplía la tabla y se añade un término."],
+    ["¿Por qué extrapolar es más riesgoso?", ["La tendencia puede cambiar fuera de los datos", "No usa fórmulas", "Siempre da cero", "Solo sirve con dos puntos"], "No hay datos que respalden el comportamiento fuera del intervalo."]
+  ];
+  </script>
+  <script src="juego.js"></script>
+</body>
+</html>

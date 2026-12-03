@@ -1,0 +1,324 @@
+
+<section class="bloque claro" id="calculadora-sistemas">
+  <div class="contenedor">
+
+    <div class="titulo-bloque">
+      <span class="num-bloque">01</span>
+      <h2>Calculadora de sistemas de ecuaciones</h2>
+    </div>
+
+    <p class="texto-intro">
+      Resuelve sistemas de dos ecuaciones con dos incógnitas
+      utilizando los métodos de Reducción, Gauss y Gauss-Jordan.
+    </p>
+
+    <div class="calculadora-sistemas">
+
+      <h3>Ingresa los valores del sistema</h3>
+
+      <p class="ayuda-calculadora">
+        Sistema de la forma: ax + by = c
+      </p>
+
+      <div class="ecuacion-input">
+        <input type="number" id="a1" placeholder="a₁" value="2">
+        <span>x +</span>
+        <input type="number" id="b1" placeholder="b₁" value="3">
+        <span>y =</span>
+        <input type="number" id="c1" placeholder="c₁" value="13">
+      </div>
+
+      <div class="ecuacion-input">
+        <input type="number" id="a2" placeholder="a₂" value="4">
+        <span>x +</span>
+        <input type="number" id="b2" placeholder="b₂" value="-1">
+        <span>y =</span>
+        <input type="number" id="c2" placeholder="c₂" value="5">
+      </div>
+
+      <label for="metodoSistema">Selecciona el método:</label>
+
+      <select id="metodoSistema">
+        <option value="reduccion">Método de reducción</option>
+        <option value="gauss">Método de Gauss</option>
+        <option value="gaussJordan">Método de Gauss-Jordan</option>
+      </select>
+
+      <div class="acciones-calculadora">
+        <button onclick="resolverSistema()" class="boton-calcular">
+          Resolver sistema
+        </button>
+
+        <button onclick="limpiarSistema()" class="boton-limpiar">
+          Limpiar
+        </button>
+      </div>
+
+      <div id="resultadoSistema" class="resultado-sistema">
+        <p>Los resultados aparecerán aquí.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.calculadora-sistemas {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5def4;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(60, 35, 100, 0.08);
+}
+
+.calculadora-sistemas h3 {
+  color: #59359a;
+  margin-bottom: 10px;
+}
+
+.ayuda-calculadora {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.ecuacion-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.ecuacion-input input {
+  width: 85px;
+  padding: 12px;
+  border: 1px solid #cfc3e7;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.ecuacion-input span {
+  font-weight: bold;
+  color: #44335f;
+}
+
+.calculadora-sistemas label {
+  display: block;
+  margin: 25px 0 10px;
+  font-weight: bold;
+  color: #44335f;
+}
+
+.calculadora-sistemas select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cfc3e7;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+}
+
+.acciones-calculadora {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.boton-calcular,
+.boton-limpiar {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.boton-calcular {
+  background: #6843a8;
+  color: white;
+}
+
+.boton-limpiar {
+  background: #eee9f5;
+  color: #59359a;
+}
+
+.resultado-sistema {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f7f4fc;
+  border-radius: 12px;
+  color: #403052;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.resultado-sistema h4 {
+  color: #59359a;
+  margin-bottom: 10px;
+}
+
+.resultado-sistema .paso {
+  padding: 10px;
+  margin: 8px 0;
+  background: white;
+  border-radius: 8px;
+}
+
+@media(max-width: 500px) {
+  .calculadora-sistemas {
+    padding: 18px;
+  }
+
+  .ecuacion-input {
+    gap: 6px;
+  }
+
+  .ecuacion-input input {
+    width: 65px;
+  }
+}
+</style>
+
+<script>
+function resolverSistema() {
+  const a = Number(document.getElementById("a1").value);
+  const b = Number(document.getElementById("b1").value);
+  const c = Number(document.getElementById("c1").value);
+
+  const d = Number(document.getElementById("a2").value);
+  const e = Number(document.getElementById("b2").value);
+  const f = Number(document.getElementById("c2").value);
+
+  const metodo = document.getElementById("metodoSistema").value;
+  const resultado = document.getElementById("resultadoSistema");
+
+  const valores = [a, b, c, d, e, f];
+
+  if (valores.some(v => !Number.isFinite(v))) {
+    resultado.innerHTML = "<p>Por favor, ingresa todos los valores.</p>";
+    return;
+  }
+
+  const determinante = a * e - b * d;
+  const determinanteX = c * e - b * f;
+  const determinanteY = a * f - c * d;
+
+  if (Math.abs(determinante) < 1e-10) {
+    if (Math.abs(determinanteX) < 1e-10 &&
+        Math.abs(determinanteY) < 1e-10) {
+      resultado.innerHTML = `
+        <h4>Resultado</h4>
+        <p>El sistema tiene infinitas soluciones o ecuaciones dependientes.</p>
+      `;
+    } else {
+      resultado.innerHTML = `
+        <h4>Resultado</h4>
+        <p>El sistema no tiene solución.</p>
+      `;
+    }
+    return;
+  }
+
+  const x = determinanteX / determinante;
+  const y = determinanteY / determinante;
+
+  let pasos = "";
+
+  if (metodo === "reduccion") {
+    pasos = `
+      <div class="paso">
+        <strong>Método de reducción</strong><br>
+        Sistema original:<br>
+        ${a}x + (${b})y = ${c}<br>
+        ${d}x + (${e})y = ${f}
+      </div>
+      <div class="paso">
+        Multiplicamos las ecuaciones para eliminar una incógnita.
+        <br>
+        Multiplicador de la primera ecuación: ${d}<br>
+        Multiplicador de la segunda ecuación: ${-a}
+      </div>
+      <div class="paso">
+        Al sumar las ecuaciones se obtiene:<br>
+        ${d * c - a * f} = ${d * b - a * e}y
+        <br>
+        y = ${formato(y)}
+      </div>
+      <div class="paso">
+        Sustituimos el valor de y en una ecuación para obtener x.
+      </div>
+    `;
+  }
+
+  if (metodo === "gauss") {
+    pasos = `
+      <div class="paso">
+        <strong>Método de Gauss</strong><br>
+        Matriz aumentada inicial:<br>
+        [ ${a} &nbsp; ${b} | ${c} ]<br>
+        [ ${d} &nbsp; ${e} | ${f} ]
+      </div>
+      <div class="paso">
+        Aplicamos operaciones elementales entre filas para obtener
+        una matriz escalonada.
+      </div>
+      <div class="paso">
+        Realizamos sustitución hacia atrás para encontrar las incógnitas.
+      </div>
+    `;
+  }
+
+  if (metodo === "gaussJordan") {
+    pasos = `
+      <div class="paso">
+        <strong>Método de Gauss-Jordan</strong><br>
+        Matriz aumentada inicial:<br>
+        [ ${a} &nbsp; ${b} | ${c} ]<br>
+        [ ${d} &nbsp; ${e} | ${f} ]
+      </div>
+      <div class="paso">
+        Aplicamos operaciones elementales para obtener unos en la diagonal
+        principal y ceros en las demás posiciones de las columnas de las incógnitas.
+      </div>
+      <div class="paso">
+        Matriz reducida final:<br>
+        [ 1 &nbsp; 0 | ${formato(x)} ]<br>
+        [ 0 &nbsp; 1 | ${formato(y)} ]
+      </div>
+    `;
+  }
+
+  resultado.innerHTML = `
+    <h4>¡Sistema resuelto!</h4>
+    ${pasos}
+    <div class="paso">
+      <strong>Solución final:</strong><br>
+      x = ${formato(x)}<br>
+      y = ${formato(y)}
+    </div>
+    <p>Se encontró una solución única para el sistema.</p>
+  `;
+}
+
+function formato(numero) {
+  return Number(numero.toFixed(6)).toString();
+}
+
+function limpiarSistema() {
+  ["a1", "b1", "c1", "a2", "b2", "c2"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("resultadoSistema").innerHTML =
+    "<p>Los resultados aparecerán aquí.</p>";
+
+  document.getElementById("metodoSistema").selectedIndex = 0;
+}
+</script>

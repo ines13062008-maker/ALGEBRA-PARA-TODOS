@@ -1,0 +1,79 @@
+/* Estilos de los temas 2 y 3. Se cargan DESPUÉS de style.css y temas.css.
+   No cambian nada del tema 1: solo agregan clases nuevas. */
+
+/* 1. Paletas cálidas */
+.tema-ambar     { --acento: #c2600a; --acento-oscuro: #944705; --acento-suave: #fff3e2; }
+.tema-terracota { --acento: #b8452f; --acento-oscuro: #8f3220; --acento-suave: #fdeee8; }
+
+.tema-ambar .hero-tema,
+.tema-terracota .hero-tema {
+    background: radial-gradient(circle at 85% 20%, var(--acento) 0, transparent 45%), var(--azul-noche);
+}
+
+/* 2. Detalles */
+.subtitulo { font: 800 19px 'Manrope', sans-serif; margin: 30px 0 14px; color: var(--acento-oscuro); }
+.texto { max-width: 780px; line-height: 1.8; font-size: 15px; }
+.lista { line-height: 1.8; font-size: 14px; padding-left: 20px; }
+.formula-caja { overflow-x: auto; }
+.formula-caja.centrada { justify-content: center; }
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+.figura.ancha { max-width: 640px; margin: 22px auto 0; }
+.ejemplo .conclusion + .figura { margin-top: 18px; }
+.separado { margin-top: 20px; }
+.fila-optima td { background: var(--acento-suave); font-weight: 700; }
+
+.svg-curva { fill: none; stroke: var(--acento); stroke-width: 3; }
+.svg-curva.extra { stroke-dasharray: 7 6; }
+.svg-guia { stroke: #e3e6ee; stroke-width: 1; }
+.svg-zona { fill: var(--acento-suave); }
+
+/* 3. Diagrama de flujo */
+.flujo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin: 22px 0; padding: 0; list-style: none; }
+.flujo li { position: relative; background: var(--blanco); border: 2px solid var(--acento); border-radius: 12px; padding: 14px; text-align: center; font-size: 13px; line-height: 1.6; }
+.flujo li b { display: block; color: var(--acento-oscuro); font-size: 15px; }
+.flujo li:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--acento); font-weight: 800; }
+
+/* 4. Modelo final destacado */
+.modelo-final { background: var(--azul-noche); color: var(--blanco); border: 3px solid var(--acento); border-radius: 18px; padding: 28px; text-align: center; font: 700 20px/2 'Manrope', sans-serif; max-width: 560px; margin: auto; }
+.modelo-final small { display: block; color: var(--amarillo, #f8e752); font-size: 12px; letter-spacing: .12em; }
+
+/* 5. Imagen del gráfico Wyndor */
+.contenedor-grafico { margin: 0; background: var(--blanco); border: 2px dashed var(--acento); border-radius: 16px; padding: 16px; text-align: center; }
+.contenedor-grafico img { display: block; max-width: 100%; height: auto; margin: auto; }
+.contenedor-grafico .pendiente-imagen { padding: 70px 16px; color: var(--texto-secundario); line-height: 1.8; }
+.contenedor-grafico [hidden] { display: none; }
+
+/* 6. Juego */
+.juego { max-width: 760px; margin: auto; background: var(--blanco); border: 1px solid var(--bordes); border-top: 5px solid var(--acento); border-radius: 18px; padding: 28px; box-shadow: 0 10px 30px rgba(16,27,53,.08); }
+.juego [hidden] { display: none; }
+.juego-inicio, .juego-final { text-align: center; }
+.juego button { font: inherit; cursor: pointer; }
+.btn-juego { background: var(--acento); color: #fff; border: 0; border-radius: 10px; padding: 13px 30px; font-weight: 700 !important; margin-top: 14px; }
+.btn-juego:hover { background: var(--acento-oscuro); }
+.barra-progreso { height: 10px; background: var(--acento-suave); border-radius: 10px; overflow: hidden; margin: 8px 0 18px; }
+.barra-progreso div { height: 100%; width: 0; background: var(--acento); transition: width .4s; }
+.juego-opciones { display: grid; gap: 10px; }
+.juego-opciones button { text-align: left; padding: 13px 15px; background: var(--blanco); color: var(--texto); border: 1.5px solid var(--bordes); border-radius: 10px; }
+.juego-opciones button:hover:not(:disabled) { border-color: var(--acento); background: var(--acento-suave); }
+.juego-opciones button:disabled { cursor: default; }
+.juego-opciones button.correcta { background: #e5f6e9; border-color: #258a45; }
+.juego-opciones button.incorrecta { background: #fde8e8; border-color: #c62828; }
+.juego-retro { line-height: 1.7; margin-top: 14px; }
+.puntaje { font: 800 52px 'Manrope', sans-serif; color: var(--acento); margin: 10px 0; }
+
+/* 7. Animaciones suaves */
+.tarjeta-info, .tarjeta-concepto, .tarjeta-formula, .dato { transition: transform .25s, box-shadow .25s; }
+.tema-ambar :is(.tarjeta-info, .tarjeta-concepto, .tarjeta-formula, .dato):hover,
+.tema-terracota :is(.tarjeta-info, .tarjeta-concepto, .tarjeta-formula, .dato):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(16,27,53,.10); }
+.aparece { animation: aparecer .6s ease both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aparece { animation: none; } }
+
+@media (max-width: 900px) { .flujo { grid-template-columns: 1fr; } .flujo li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -23px; transform: translateX(50%); } }
+@media (max-width: 650px) { .juego { padding: 18px; } .modelo-final { font-size: 17px; padding: 20px 12px; } }
+
+/* 8. Fórmulas en línea: evita que los subíndices se separen */
+.tema-ambar .formula-caja, .tema-terracota .formula-caja { display: block; line-height: 2; }
+.formula-caja.centrada { text-align: center; }
+.formula-caja .fraccion { vertical-align: middle; line-height: 1.4; }
+@media (max-width: 650px) { .figura.ancha .svg-etq { font-size: 22px; } }

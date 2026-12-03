@@ -1,0 +1,972 @@
+
+/* =====================================================
+   1. COLORES Y CONFIGURACIÓN GENERAL*/
+
+:root {
+    --acento: #3978e5;
+    --acento-oscuro: #245bb8;
+    --acento-suave: #edf3ff;
+
+    --azul-noche: #101b35;
+    --azul-secundario: #19294a;
+
+    --blanco: #ffffff;
+    --fondo: #f7f8fc;
+    --texto: #17223b;
+    --texto-secundario: #68738a;
+    --bordes: #e8ebf2;
+}
+
+/* Tema azul */
+.tema-azul {
+    --acento: #3978e5;
+    --acento-oscuro: #245bb8;
+    --acento-suave: #edf3ff;
+}
+
+/* Tema coral */
+.tema-coral {
+    --acento: #f84545;
+    --acento-oscuro: #d93434;
+    --acento-suave: #fff0ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+}
+
+body.pagina-tema {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+
+/* 2. ESTRUCTURA GENERAL */
+
+.contenedor {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.bloque {
+    padding: 60px 0;
+}
+
+.bloque.claro {
+    background: var(--blanco);
+}
+
+.titulo-bloque {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.titulo-bloque h2 {
+    font: 800 28px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.num-bloque {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 15px 'Manrope', sans-serif;
+    flex-shrink: 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+sub {
+    font-size: 0.65em;
+    line-height: 0;
+}
+
+
+/* 3. PORTADA DEL TEMA */
+
+.hero-tema {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    padding: 64px 0;
+    border-bottom: 4px solid var(--acento);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 30px;
+}
+
+.etiqueta-tema {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.16em;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.hero-tema h1 {
+    font: 800 clamp(34px, 5vw, 54px)/1.1 'Manrope', sans-serif;
+    letter-spacing: -0.03em;
+    margin: 18px 0 12px;
+}
+
+.hero-tema h1 span {
+    color: var(--amarillo, #f8e752);
+}
+
+.hero-tema p {
+    max-width: 520px;
+    margin: 0 0 22px;
+    color: #d5dcea;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips span {
+    padding: 6px 12px;
+    border: 1px solid #ffffff33;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #e6ecf7;
+}
+
+.hero-simbolo {
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffffff0d;
+    border: 1px solid #ffffff1f;
+    font: 800 80px 'Manrope', sans-serif;
+    color: var(--amarillo, #f8e752);
+}
+
+
+/* 4. ÍNDICE DE CONTENIDOS */
+.indice-tema {
+    position: sticky;
+    top: 72px;
+    z-index: 10;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--bordes);
+}
+
+.indice-tema .contenedor {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.indice-tema .contenedor::-webkit-scrollbar {
+    display: none;
+}
+
+.indice-tema a {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    text-decoration: none;
+}
+
+.indice-tema a:hover,
+.indice-tema a.activo {
+    background: var(--acento-suave);
+    color: var(--acento-oscuro);
+}
+
+
+/* 5. INTRODUCCIÓN Y CONCEPTOS */
+.texto-intro {
+    max-width: 760px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 26px;
+}
+
+.tarjeta-info,
+.tarjeta-concepto,
+.tarjeta-formula,
+.dato {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.claro .tarjeta-concepto,
+.claro .tarjeta-formula {
+    background: var(--fondo);
+}
+
+.icono-info {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--acento-suave);
+    border-radius: 10px;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-info h3,
+.tarjeta-concepto h3,
+.dato h3 {
+    font: 800 17px 'Manrope', sans-serif;
+    margin: 0 0 8px;
+}
+
+.tarjeta-info p,
+.tarjeta-concepto p,
+.dato p,
+.tarjeta-formula p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.tarjeta-concepto {
+    border-top: 3px solid var(--acento);
+}
+
+.tarjeta-concepto small {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--bordes);
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* 6. FÓRMULAS Y MÉTODOS */
+.mini-etiqueta {
+    display: block;
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.14em;
+    color: var(--acento);
+    margin-bottom: 10px;
+}
+
+.mini-etiqueta.claro {
+    color: var(--amarillo, #f8e752);
+}
+
+.formula-caja {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+    font: 700 19px 'Manrope', sans-serif;
+    color: var(--azul-noche);
+}
+
+.fraccion {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.fraccion > span:first-child {
+    padding: 0 8px 3px;
+    border-bottom: 2px solid currentColor;
+}
+
+.fraccion > span:last-child {
+    padding: 3px 8px 0;
+}
+
+.formulas {
+    margin-bottom: 24px;
+}
+
+.metodo-card {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.metodo-card h3 {
+    margin: 10px 0;
+    color: var(--azul-noche);
+    font: 800 20px 'Manrope', sans-serif;
+}
+
+.nota-metodo {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+th {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    text-align: left;
+    font: 700 13px 'Manrope', sans-serif;
+    padding: 12px 14px;
+}
+
+td {
+    padding: 11px 14px;
+    border-top: 1px solid var(--bordes);
+    color: var(--texto);
+}
+
+.tabla-simbolos td:first-child {
+    font-weight: 700;
+    color: var(--acento-oscuro);
+    white-space: nowrap;
+}
+
+.nota-tabla {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
+
+/*  7. TARJETAS PARA LOS TRES MÉTODOS */
+
+.metodos-contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.metodo-completo {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(16, 27, 53, 0.06);
+}
+
+.metodo-completo h3 {
+    color: var(--azul-noche);
+    margin: 12px 0;
+    font: 800 22px 'Manrope', sans-serif;
+}
+
+.metodo-completo p {
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.metodo-etiqueta {
+    display: inline-block;
+    background: var(--acento-suave);
+    color: var(--acento-oscuro);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.formula-destacada {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+.ejemplo-pasos {
+    background: var(--fondo);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.ejemplo-pasos li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+
+/* 8. RECURSOS VISUALES*/
+
+.figura {
+    margin: 0;
+    background: var(--fondo);
+    border: 1px solid var(--bordes);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.figura svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.figura figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+.svg-eje {
+    stroke: #9aa3b4;
+    stroke-width: 2;
+}
+
+.svg-real {
+    fill: var(--azul-noche);
+}
+
+.svg-aprox {
+    fill: var(--acento);
+}
+
+.svg-llave {
+    stroke: var(--acento);
+    stroke-width: 2;
+    fill: none;
+}
+
+.svg-num {
+    font: 800 18px 'Manrope', sans-serif;
+    fill: var(--texto);
+}
+
+.svg-etq {
+    font: 600 13px 'Poppins', sans-serif;
+    fill: var(--texto-secundario);
+}
+
+
+/*9. EJEMPLOS RESUELTOS*/
+.ejemplo {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.ejemplo-cab {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ejemplo-cab span {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 0.12em;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.ejemplo-cab h3 {
+    font: 800 20px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.enunciado {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.pasos li {
+    counter-increment: paso;
+    position: relative;
+    padding: 12px 14px 12px 52px;
+    background: var(--fondo);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--acento);
+    color: var(--blanco);
+    font: 800 12px 'Manrope', sans-serif;
+}
+
+.caso h4 {
+    font: 800 16px 'Manrope', sans-serif;
+    margin: 0 0 10px;
+    color: var(--acento-oscuro);
+}
+
+.conclusion {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--acento-suave);
+    border-left: 4px solid var(--acento);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/*10. EJERCICIOS PARA RESOLVER */
+.caja-practica {
+    background: var(--blanco);
+    border: 1px solid var(--bordes);
+    border-radius: 16px;
+    padding: 26px;
+}
+
+.practica-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.practica-form label {
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.campo-practica {
+    width: 150px;
+    padding: 12px;
+    border: 1px solid var(--bordes);
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+}
+
+.campo-practica:focus {
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.mensaje-practica {
+    width: 100%;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 8px 0 0;
+}
+
+.solucion {
+    margin-top: 22px;
+    padding: 16px;
+    background: var(--acento-suave);
+    border-radius: 10px;
+}
+
+.solucion summary {
+    cursor: pointer;
+    color: var(--acento-oscuro);
+    font-weight: 700;
+}
+
+.solucion .pasos {
+    margin-top: 16px;
+}
+
+/* 11. DATOS IMPORTANTES*/
+.dato ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+}
+
+.dato-alerta {
+    background: var(--acento-suave);
+    border-color: transparent;
+}
+
+
+/*12. HERRAMIENTAS Y CALCULADORAS EN PYTHON*/
+
+.panel-oscuro {
+    background: var(--azul-secundario);
+    color: var(--blanco);
+    border-radius: 20px;
+    padding: 36px 5%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.panel-oscuro h2 {
+    font: 800 30px 'Manrope', sans-serif;
+    margin: 0 0 10px;
+}
+
+.panel-oscuro p {
+    margin: 0 0 14px;
+    color: #bdc9df;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.como-usar {
+    margin: 0 0 22px;
+    padding-left: 20px;
+    color: #dbe5f6;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.salida-ejemplo {
+    margin: 0;
+    padding: 18px;
+    background: #0b1329;
+    border: 1px solid #ffffff1a;
+    border-radius: 12px;
+    color: #cfe0ff;
+    font: 13px/1.7 'Courier New', monospace;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.calculadora-python {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.calculadora-python h4 {
+    margin: 0 0 10px;
+    color: var(--blanco);
+}
+
+.calculadora-python p {
+    color: #e1e7f4;
+}
+
+.botones-python {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.boton-python {
+    display: inline-block;
+    padding: 12px 18px;
+    background: var(--amarillo, #f8e752);
+    color: var(--azul-noche);
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.boton-python:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+
+/*13. BOTONES*/
+
+.boton-contorno {
+    border: 1.5px solid var(--bordes);
+    color: var(--texto);
+    background: var(--blanco);
+}
+
+.boton-contorno:hover {
+    border-color: var(--acento);
+    color: var(--acento-oscuro);
+}
+
+.boton-principal {
+    background: var(--acento);
+}
+
+.boton-principal:hover {
+    background: var(--acento-oscuro);
+}
+
+.btn-externo.pendiente {
+    opacity: 0.85;
+    outline: 2px dashed currentColor;
+    outline-offset: 3px;
+}
+
+/*14. MINIJUEGO DE PREGUNTAS*/
+.minijuego {
+    max-width: 800px;
+    margin: auto;
+    background: var(--blanco);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid var(--bordes);
+    box-shadow: 0 8px 25px rgba(16, 27, 53, 0.07);
+}
+
+.pregunta-mini {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--bordes);
+}
+
+.pregunta-mini h3 {
+    font-size: 1.05rem;
+    color: var(--azul-noche);
+    margin: 0 0 14px;
+}
+
+.opcion-mini {
+    display: block;
+    padding: 11px 13px;
+    border: 1px solid #e0e5ef;
+    border-radius: 9px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcion-mini:hover {
+    background: var(--acento-suave);
+    border-color: var(--acento);
+}
+
+.opcion-mini input {
+    margin-right: 8px;
+}
+
+.resultado-mini {
+    margin-top: 15px;
+    font-weight: 700;
+    color: var(--azul-noche);
+}
+
+.kahoot-panel {
+    background: var(--azul-noche);
+    color: var(--blanco);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.kahoot-panel h2 {
+    color: var(--blanco);
+}
+
+.kahoot-panel p {
+    color: #e1e7f4;
+}
+
+.kahoot-panel .boton-python {
+    background: var(--acento);
+    color: var(--blanco);
+}
+
+/*15. EVALUACIÓN Y NAVEGACIÓN */
+.caja-evaluacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    background: var(--acento-suave);
+    border-radius: 18px;
+    padding: 30px 5%; }
+
+.caja-evaluacion h2 {
+    font: 800 26px 'Manrope', sans-serif;
+    margin: 0 0 8px; }
+
+.caja-evaluacion p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--texto-secundario); }
+
+.navegacion-temas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px; }
+
+.siguiente-pendiente {
+    font-size: 13px;
+    color: var(--texto-secundario); }
+
+.pie-tema {
+    padding: 26px;
+    text-align: center;
+    background: var(--azul-noche);
+    color: #93a3c2;
+    font-size: 12px;
+    letter-spacing: 0.1em; }
+
+/* 16. ADAPTACIÓN PARA TABLETS*/
+@media (max-width: 900px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);  }
+
+    .panel-oscuro {
+        grid-template-columns: 1fr; }
+}
+
+/*17. ADAPTACIÓN PARA CELULARES*/
+@media (max-width: 650px) {
+
+    .indice-tema {
+        top: 98px; }
+
+    .bloque {
+        padding: 44px 0;}
+
+    .hero-tema {
+        padding: 44px 0; }
+
+    .hero-grid {
+        grid-template-columns: 1fr; }
+
+    .hero-simbolo {
+        display: none; }
+
+    .titulo-bloque h2 {
+        font-size: 23px; }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr; }
+
+    .ejemplo {
+        padding: 18px; }
+
+    .caja-practica {
+        padding: 18px; }
+
+    .practica-form {
+        display: grid;
+        grid-template-columns: 1fr; }
+
+    .campo-practica {
+        width: 100%; }
+
+    .caja-evaluacion {
+        flex-direction: column;
+        align-items: flex-start; }
+
+    .formula-caja {
+        font-size: 17px; }
+
+    .metodo-completo,
+    .minijuego {
+        padding: 18px; }
+
+    .formula-destacada {
+        font-size: 1.1rem; }
+
+    .panel-oscuro {
+        padding: 25px 20px; }
+
+    .panel-oscuro h2 {
+        font-size: 24px; }
+
+    .ejemplo-cab h3 {
+        font-size: 17px; }
+}

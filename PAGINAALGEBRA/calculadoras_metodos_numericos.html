@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadoras de métodos numéricos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+<style>
+:root{--navy:#101b35;--blue:#19294a;--red:#f84545;--yellow:#f8e752;--bg:#f5f7fb;--ink:#17223b;--muted:#68738a;--line:#e5e9f1}
+*{box-sizing:border-box}body{margin:0;padding:30px 15px;background:var(--bg);color:var(--ink);font:15px Poppins,Arial,sans-serif}
+main{max-width:950px;margin:auto}.hero{padding:28px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));color:white}
+.hero small{color:var(--yellow);font-weight:bold;letter-spacing:1.5px}.hero h1{margin:9px 0;font-size:clamp(25px,4vw,38px)}.hero p{margin:0;color:#e1e7f2;line-height:1.6}
+.panel{margin-top:20px;padding:24px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 24px #101b350c}
+label{display:block;margin:0 0 7px;font-weight:600;font-size:14px}select,input{width:100%;padding:12px;border:1px solid #cfd6e3;border-radius:9px;font:inherit;background:white;color:var(--ink)}select:focus,input:focus{outline:2px solid #9bb7ff}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.field.full{grid-column:1/-1}.help{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}.run{background:var(--red);color:white}.clear{background:#edf1f8;color:var(--navy)}
+.msg{display:none;margin-top:16px;padding:12px;border-radius:9px;line-height:1.5}.msg.error{display:block;background:#fff0f0;color:#9d2525}.msg.info{display:block;background:#eef5ff;color:#2457a6}
+#output{display:none}#output.show{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:13px;border:1px solid var(--line);border-radius:10px;background:#fafbfe}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:5px;color:var(--navy);overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;min-width:600px;border-collapse:collapse;font-size:12px}th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--navy);color:white}th:first-child,td:first-child{text-align:center}tbody tr:nth-child(even){background:#f7f9fc}tbody tr:last-child td{border:0}.foot{padding:18px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){body{padding:15px 10px}.hero,.panel{padding:19px 15px}.fields,.stats{grid-template-columns:1fr}.field.full{grid-column:auto}.actions button{width:100%}}
+</style>
+</head>
+<body><main>
+<header class="hero"><small>ÁLGEBRA PARA TODOS</small><h1>Calculadoras de métodos numéricos</h1><p>Elige un método, introduce los datos y consulta el resultado junto con su tabla de iteraciones.</p></header>
+<section class="panel">
+<label for="method">¿Qué método deseas utilizar?</label>
+<select id="method"><option value="bis">Método de Bisección</option><option value="newton">Método de Newton-Raphson</option><option value="fixed">Método de Punto Fijo</option></select>
+<div class="help">Al cambiar el método, aparecerán los campos que necesitas completar.</div>
+<form id="form"><div id="fields" class="fields"></div><div class="actions"><button class="run">Calcular</button><button class="clear" type="button" id="clear">Limpiar</button></div></form>
+<div id="message" class="msg" role="alert"></div>
+</section>
+<section id="output" class="panel"><h2>Resultados</h2><div id="stats" class="stats"></div><h3>Tabla de iteraciones</h3><div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><p class="help">El error porcentual se calcula comparando aproximaciones consecutivas, siguiendo el procedimiento de tus programas originales.</p></section>
+<footer class="foot">Herramienta educativa de apoyo para métodos numéricos.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), method=$("method");
+const specs={
+bis:[["f","Función f(x)","x^3-x-2","Ej.: x^3 - x - 2",true],["xi","Límite inferior xi","1","Ej.: 1"],["xs","Límite superior xs","2","Ej.: 2"],["tol","Tolerancia (%)","0.01","Ej.: 0.01"],["max","Máximo de iteraciones","100","Ej.: 100"]],
+newton:[["f","Función f(x)","x^2-2","Ej.: x^2 - 2",true],["df","Derivada f'(x)","2*x","Ej.: 2*x",true],["x0","Valor inicial x0","1","Ej.: 1"],["tol","Tolerancia (%)","0.01","Ej.: 0.01"],["max","Máximo de iteraciones","100","Ej.: 100"]],
+fixed:[["f","Función original f(x)","x^2-x-2","Ej.: x^2 - x - 2",true],["g","Función despejada g(x)","sqrt(x+2)","Ej.: sqrt(x + 2)",true],["x0","Valor inicial x0","1.5","Ej.: 1.5"],["tol","Tolerancia (%)","0.01","Ej.: 0.01"],["max","Máximo de iteraciones","100","Ej.: 100"]]
+};
+function renderFields(){ $("fields").innerHTML=specs[method.value].map(([id,label,val,placeholder,full])=>`<div class="field ${full?"full":""}"><label for="${id}">${label}</label><input id="${id}" value="${val}" placeholder="${placeholder}" required></div>`).join("");hide();}
+function raw(id){const el=$(id);if(!el)throw Error("Falta el campo "+id);return el.value.trim();}
+function num(id,name){const v=Number(raw(id));if(!Number.isFinite(v))throw Error("Introduce un valor válido para "+name+".");return v;}
+function positiveInt(id,name){const v=num(id,name);if(!Number.isInteger(v)||v<=0)throw Error(name+" debe ser un entero mayor que cero.");return v;}
+function f(expr,x){try{const v=math.evaluate(expr,{x});if(typeof v!=="number"||!Number.isFinite(v))throw 0;return v;}catch(e){throw Error("No se pudo evaluar «"+expr+"» en x = "+fmt(x)+". Revisa la expresión.");}}
+function fmt(v){return v===null||v===undefined||!Number.isFinite(v)?"No definido":Number(v).toFixed(8).replace(/\.?0+$/,"");}
+function err(next,old){return next===0?null:Math.abs((next-old)/next)*100;}
+function hide(){$("output").classList.remove("show");$("message").className="msg";$("message").textContent="";}
+function message(t,kind="error"){$("message").className="msg "+kind;$("message").textContent=t;}
+function show(root,error,iterations,heads,rows,note){$("stats").innerHTML=[["Raíz aproximada",fmt(root)],["Error",error===null?"No definido":fmt(error)+" %"],["Iteraciones",iterations]].map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");$("thead").innerHTML="<tr>"+heads.map(x=>"<th>"+x+"</th>").join("")+"</tr>";$("tbody").innerHTML=rows.map(r=>"<tr>"+r.map(x=>"<td>"+(x===null?"No definido":x)+"</td>").join("")+"</tr>").join("");$("output").classList.add("show");message(note,"info");}
+function bis(){const expr=raw("f"),tol=num("tol","la tolerancia"),max=positiveInt("max","el máximo de iteraciones");let a=num("xi","xi"),b=num("xs","xs");if(tol<=0)throw Error("La tolerancia debe ser mayor que cero.");if(a>=b)throw Error("xi debe ser menor que xs.");let fa=f(expr,a),fb=f(expr,b);if(fa===0||fb===0){let root=fa===0?a:b;show(root,0,0,["Iteración","xi","xs","xr","f(xr)","Error (%)"],[[0,fmt(a),fmt(b),fmt(root),"0","0"]],"La raíz está exactamente en uno de los extremos.");return;}if(fa*fb>0)throw Error("No existe cambio de signo en el intervalo. Bisección no puede aplicarse.");let old=null,xr,fx,e=null,rows=[],done=false;for(let i=1;i<=max;i++){xr=(a+b)/2;fx=f(expr,xr);e=old===null?100:err(xr,old);rows.push([i,fmt(a),fmt(b),fmt(xr),fmt(fx),fmt(e)]);if(fx===0||(e!==null&&e<tol)){done=true;break;}if(fa*fx<0){b=xr;fb=fx;}else{a=xr;fa=fx;}old=xr;}show(xr,e,rows.length,["Iteración","xi","xs","xr","f(xr)","Error (%)"],rows,done?"Se alcanzó la tolerancia o se encontró la raíz.":"Se alcanzó el máximo de iteraciones.");}
+function newton(){const expr=raw("f"),der=raw("df"),tol=num("tol","la tolerancia"),max=positiveInt("max","el máximo de iteraciones");let x=num("x0","x0");if(tol<=0)throw Error("La tolerancia debe ser mayor que cero.");let xn,e=null,rows=[],done=false;for(let i=1;i<=max;i++){let fx=f(expr,x),dx=f(der,x);if(dx===0)throw Error("La derivada es cero en x = "+fmt(x)+". No se puede continuar.");xn=x-fx/dx;if(!Number.isFinite(xn))throw Error("El cálculo produjo un valor no válido.");e=err(xn,x);rows.push([i,fmt(x),fmt(fx),fmt(dx),fmt(xn),fmt(e)]);if(xn===x||(e!==null&&e<tol)){done=true;break;}x=xn;}show(xn,e,rows.length,["Iteración","xn","f(xn)","f'(xn)","xn+1","Error (%)"],rows,done?"Se alcanzó la tolerancia.":"Se alcanzó el máximo de iteraciones.");}
+function fixed(){const expr=raw("f"),g=raw("g"),tol=num("tol","la tolerancia"),max=positiveInt("max","el máximo de iteraciones");let x=num("x0","x0");if(tol<=0)throw Error("La tolerancia debe ser mayor que cero.");let xn,e=null,rows=[],done=false;for(let i=1;i<=max;i++){xn=f(g,x);e=err(xn,x);let residual=f(expr,xn);rows.push([i,fmt(x),fmt(xn),fmt(residual),fmt(e)]);if(xn===x||(e!==null&&e<tol)){done=true;break;}x=xn;}show(xn,e,rows.length,["Iteración","xn","xn+1","f(xn+1)","Error (%)"],rows,done?"Se alcanzó la tolerancia. Comprueba que f(x) esté cerca de cero.":"Se alcanzó el máximo de iteraciones.");}
+method.addEventListener("change",renderFields);
+$("form").addEventListener("submit",ev=>{ev.preventDefault();hide();try{if(typeof math==="undefined")throw Error("No se cargó la librería matemática. Revisa tu conexión a Internet.");({bis,newton,fixed}[method.value])();}catch(e){message(e.message||"Ocurrió un error en el cálculo.");}});
+$("clear").addEventListener("click",()=>{renderFields();});
+renderFields();
+</script>
+</body></html>

@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+
+  <title>Tema 3: Sistemas de ecuaciones | ÁLGEBRA PARA TODOS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="temas-extras.css">
+</head>
+
+<body class="pagina-tema tema-violeta">
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio" aria-label="Ir al inicio">
+      <span class="simbolo-marca">∑</span>
+      <span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. PORTADA ===== -->
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+
+        <div>
+          <span class="etiqueta-tema">TEMA 3</span>
+
+          <h1>Sistemas de <span>ecuaciones</span></h1>
+
+          <p>
+            Aprende a resolver sistemas de ecuaciones mediante reducción,
+            eliminación de Gauss y Gauss-Jordan, utilizando matrices y
+            operaciones elementales.
+          </p>
+
+          <div class="chips">
+            <span>Ecuaciones lineales</span>
+            <span>Reducción</span>
+            <span>Gauss</span>
+            <span>Gauss-Jordan</span>
+            <span>Matrices</span>
+          </div>
+        </div>
+
+        <div class="hero-simbolo" aria-hidden="true">{</div>
+
+      </div>
+    </section>
+
+    <!-- ===== ÍNDICE ===== -->
+    <nav class="indice-tema" aria-label="Contenido del tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#matrices">Matrices</a>
+        <a href="#metodos">Métodos</a>
+        <a href="#formulas">Fórmulas</a>
+        <a href="#visual">Interpretacion</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#datos">Datos</a>
+        <a href="#herramienta">Calculadora</a>
+        <a href="#evaluacion">Evaluación</a>
+        <a href="#bibliografia">Bibliografía</a>
+      </div>
+    </nav>
+
+    <!-- ===== 2. INTRODUCCIÓN ===== -->
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">1</span>
+          <h2>Introducción</h2>
+        </div>
+
+        <p class="texto-intro">
+          Un <strong>sistema de ecuaciones lineales</strong> es un conjunto
+          de dos o más ecuaciones que contienen las mismas incógnitas.
+          Resolver un sistema significa encontrar los valores que
+          satisfacen todas las ecuaciones al mismo tiempo.
+          <br><br>
+          Estos sistemas permiten representar situaciones en las que
+          existen varias condiciones o relaciones entre diferentes
+          cantidades. Para resolverlos se utilizan procedimientos
+          algebraicos y métodos matriciales que simplifican los cálculos.
+          <br><br>
+          Por ejemplo, el sistema:
+          <strong>2x + 3y = 13</strong> y
+          <strong>4x - y = 5</strong>
+          tiene como solución x = 2 e y = 3.
+        </p>
+
+        <div class="grid-3">
+
+          <div class="tarjeta-info">
+            <div class="icono-info">⚡</div>
+            <h3>Ingeniería</h3>
+            <p>
+              Permiten calcular corrientes, voltajes y otras magnitudes
+              presentes en circuitos eléctricos.
+            </p>
+          </div>
+
+          <div class="tarjeta-info">
+            <div class="icono-info">📊</div>
+            <h3>Economía</h3>
+            <p>
+              Se utilizan para determinar costos, ingresos, cantidades
+              de producción y relaciones entre variables.
+            </p>
+          </div>
+
+          <div class="tarjeta-info">
+            <div class="icono-info">💻</div>
+            <h3>Computación</h3>
+            <p>
+              Se aplican en gráficos por computadora, procesamiento
+              de datos, programación y aprendizaje automático.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. CONCEPTOS IMPORTANTES ===== -->
+    <section class="bloque claro" id="conceptos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">2</span>
+          <h2>Conceptos importantes</h2>
+        </div>
+
+        <div class="grid-3">
+
+          <div class="tarjeta-concepto">
+            <h3>Ecuación lineal</h3>
+            <p>
+              Es una igualdad algebraica en la que las incógnitas
+              tienen exponente uno y no se multiplican entre sí.
+            </p>
+            <small>
+              Ejemplo: 2x + 3y = 13.
+            </small>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Incógnitas</h3>
+            <p>
+              Son las variables cuyos valores se desean determinar
+              al resolver el sistema.
+            </p>
+            <small>
+              Generalmente se representan mediante x, y, z.
+            </small>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Coeficientes</h3>
+            <p>
+              Son los números que multiplican a las incógnitas
+              dentro de cada ecuación.
+            </p>
+            <small>
+              En 3x + 2y = 10, los coeficientes son 3 y 2.
+            </small>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Término independiente</h3>
+            <p>
+              Es el número que aparece sin estar multiplicado
+              por una incógnita.
+            </p>
+            <small>
+              En 3x + 2y = 10, el término independiente es 10.
+            </small>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Matriz aumentada</h3>
+            <p>
+              Es la representación matricial de un sistema.
+              Contiene los coeficientes y los términos independientes.
+            </p>
+            <small>
+              La barra vertical separa ambos elementos.
+            </small>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Pivote</h3>
+            <p>
+              Es el primer elemento distinto de cero de una fila
+              en su posición de referencia. Se utiliza para
+              realizar operaciones de eliminación.
+            </p>
+            <small>
+              Frecuentemente se convierte en 1.
+            </small>
+          </div>
+
+        </div>
+
+        <h3 class="subtitulo">Operaciones elementales entre filas</h3>
+
+        <p class="texto-intro">
+          Son transformaciones que permiten simplificar una matriz
+          sin modificar el conjunto de soluciones del sistema.
+          Existen tres operaciones fundamentales:
+        </p>
+
+        <div class="grid-3">
+
+          <div class="tarjeta-op">
+            <span>Fᵢ ↔ Fⱼ</span>
+            <p>
+              <strong>Intercambio:</strong> consiste en cambiar
+              de posición dos filas de una matriz.
+            </p>
+          </div>
+
+          <div class="tarjeta-op">
+            <span>Fᵢ ← kFᵢ</span>
+            <p>
+              <strong>Multiplicación:</strong> consiste en
+              multiplicar todos los elementos de una fila
+              por un número distinto de cero.
+            </p>
+          </div>
+
+          <div class="tarjeta-op">
+            <span>Fᵢ ← Fᵢ + kFⱼ</span>
+            <p>
+              <strong>Combinación:</strong> consiste en sumar
+              a una fila un múltiplo de otra fila.
+            </p>
+          </div>
+
+        </div>
+
+        <p class="nota-tabla">
+          Importante: todas las operaciones deben aplicarse
+          a cada elemento de la fila, incluido el término
+          independiente.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ===== 4. MATRICES ESCALONADAS ===== -->
+    <section class="bloque" id="matrices">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">3</span>
+          <h2>Matrices escalonadas</h2>
+        </div>
+
+        <p class="texto-intro">
+          Una matriz escalonada es una matriz que presenta una
+          estructura ordenada en forma de escalera. Esta forma
+          se obtiene mediante operaciones elementales entre filas
+          y facilita la resolución de sistemas de ecuaciones.
+        </p>
+
+        <div class="grid-3">
+
+          <div class="tarjeta-formula">
+            <span class="mini-etiqueta">MATRIZ ESCALONADA</span>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr>
+                    <td>1</td><td>2</td><td>3</td><td class="aug">6</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>1</td><td>4</td><td class="aug">5</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>0</td><td>1</td><td class="aug">2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Los elementos principales avanzan hacia la derecha
+              y debajo de cada pivote existen ceros.
+            </p>
+          </div>
+
+          <div class="tarjeta-formula">
+            <span class="mini-etiqueta">MATRIZ ESCALONADA REDUCIDA</span>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr>
+                    <td>1</td><td>0</td><td>0</td><td class="aug">2</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>1</td><td>0</td><td class="aug">1</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>0</td><td>1</td><td class="aug">3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Cada pivote es 1 y todos los demás elementos
+              de su columna son cero.
+            </p>
+          </div>
+
+          <div class="tarjeta-formula">
+            <span class="mini-etiqueta">MATRIZ CON FILA NULA</span>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr>
+                    <td>1</td><td>2</td><td>0</td><td class="aug">4</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>1</td><td>3</td><td class="aug">5</td>
+                  </tr>
+                  <tr>
+                    <td>0</td><td>0</td><td>0</td><td class="aug">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Las filas formadas completamente por ceros
+              se ubican al final de la matriz.
+            </p>
+          </div>
+
+        </div>
+
+        <h3 class="subtitulo">Características de una matriz escalonada</h3>
+
+        <div class="dato">
+          <ul>
+            <li>
+              Las filas completamente nulas se encuentran
+              debajo de las filas no nulas.
+            </li>
+            <li>
+              El primer elemento distinto de cero de cada fila
+              se encuentra a la derecha del primer elemento
+              distinto de cero de la fila anterior.
+            </li>
+            <li>
+              Todos los elementos que están debajo de cada
+              pivote son iguales a cero.
+            </li>
+            <li>
+              Los pivotes pueden ser diferentes de uno.
+            </li>
+          </ul>
+        </div>
+
+        <h3 class="subtitulo">Características de una matriz escalonada reducida</h3>
+
+        <div class="dato">
+          <ul>
+            <li>Cumple todas las condiciones de una matriz escalonada.</li>
+            <li>Cada pivote debe ser exactamente igual a uno.</li>
+            <li>
+              Los demás elementos de la columna de cada pivote
+              deben ser cero, tanto arriba como abajo.
+            </li>
+          </ul>
+        </div>
+
+        <div class="nota-tabla">
+          <strong>Diferencia principal:</strong> la matriz escalonada
+          permite utilizar sustitución hacia atrás, mientras que
+          la matriz escalonada reducida permite leer directamente
+          las soluciones cuando existen pivotes para todas las incógnitas.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== 5. MÉTODOS DE RESOLUCIÓN ===== -->
+    <section class="bloque claro" id="metodos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">4</span>
+          <h2>Métodos de resolución</h2>
+        </div>
+
+        <p class="texto-intro">
+          Existen diferentes procedimientos para resolver sistemas
+          de ecuaciones lineales. Cada método utiliza una estrategia
+          particular para eliminar incógnitas y simplificar
+          las ecuaciones hasta encontrar sus valores.
+        </p>
+
+        <!-- REDUCCIÓN -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>MÉTODO 1</span>
+            <h3>Método de reducción o eliminación</h3>
+          </header>
+
+          <p>
+            El método de reducción consiste en combinar dos o más
+            ecuaciones para eliminar una incógnita. Para conseguirlo,
+            se multiplican las ecuaciones por números adecuados y
+            posteriormente se suman o restan.
+          </p>
+
+          <h4>Procedimiento</h4>
+
+          <ol class="pasos">
+            <li>
+              <strong>Ordenar las ecuaciones.</strong>
+              Se colocan las incógnitas en el mismo orden
+              y los términos independientes al otro lado.
+            </li>
+
+            <li>
+              <strong>Seleccionar una incógnita.</strong>
+              Se elige la variable que se desea eliminar.
+            </li>
+
+            <li>
+              <strong>Igualar los coeficientes.</strong>
+              Se multiplican las ecuaciones para conseguir
+              coeficientes opuestos en la incógnita seleccionada.
+            </li>
+
+            <li>
+              <strong>Sumar las ecuaciones.</strong>
+              La incógnita seleccionada desaparece y se obtiene
+              una ecuación más sencilla.
+            </li>
+
+            <li>
+              <strong>Despejar la incógnita restante.</strong>
+              Se calcula su valor y luego se sustituye
+              en una de las ecuaciones originales.
+            </li>
+
+            <li>
+              <strong>Comprobar.</strong>
+              Se reemplazan los valores obtenidos en todas
+              las ecuaciones iniciales.
+            </li>
+          </ol>
+
+          <div class="dato">
+            <h3>¿Cuándo se utiliza?</h3>
+            <p>
+              Es especialmente útil en sistemas pequeños,
+              principalmente de dos ecuaciones con dos incógnitas,
+              cuando es posible cancelar fácilmente una variable.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- GAUSS -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>MÉTODO 2</span>
+            <h3>Eliminación de Gauss</h3>
+          </header>
+
+          <p>
+            El método de eliminación de Gauss es un procedimiento
+            algebraico que utiliza operaciones elementales entre
+            filas para transformar una matriz aumentada en una
+            <strong>matriz escalonada</strong>.
+          </p>
+
+          <p>
+            Su objetivo es obtener ceros debajo de los pivotes,
+            simplificando progresivamente el sistema hasta llegar
+            a una forma triangular superior. Después se aplica
+            la sustitución hacia atrás para encontrar las incógnitas.
+          </p>
+
+          <h4>Procedimiento del método de Gauss</h4>
+
+          <ol class="pasos">
+
+            <li>
+              <strong>Formar la matriz aumentada.</strong>
+              Se escriben los coeficientes de las incógnitas
+              y se separan los términos independientes mediante
+              una barra vertical.
+            </li>
+
+            <li>
+              <strong>Seleccionar el primer pivote.</strong>
+              Se utiliza el primer elemento distinto de cero
+              de la primera columna. Si es necesario, se
+              intercambian filas.
+            </li>
+
+            <li>
+              <strong>Eliminar los elementos inferiores.</strong>
+              Se realizan operaciones entre filas para conseguir
+              ceros debajo del primer pivote.
+            </li>
+
+            <li>
+              <strong>Continuar con los siguientes pivotes.</strong>
+              Se repite el procedimiento en las siguientes
+              columnas hasta conseguir una matriz escalonada.
+            </li>
+
+            <li>
+              <strong>Obtener el sistema triangular.</strong>
+              La matriz resultante representa un sistema
+              más sencillo, en el que cada ecuación permite
+              despejar una incógnita comenzando por la última.
+            </li>
+
+            <li>
+              <strong>Aplicar sustitución hacia atrás.</strong>
+              Se calcula primero la última incógnita y luego
+              se sustituyen los valores obtenidos en las
+              ecuaciones anteriores.
+            </li>
+
+          </ol>
+
+          <h4>Ejemplo de estructura escalonada</h4>
+
+          <div class="mat-linea">
+            <table class="matriz">
+              <tbody>
+                <tr>
+                  <td>1</td><td>2</td><td>1</td><td class="aug">6</td>
+                </tr>
+                <tr>
+                  <td>0</td><td>1</td><td>3</td><td class="aug">4</td>
+                </tr>
+                <tr>
+                  <td>0</td><td>0</td><td>1</td><td class="aug">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Esta matriz representa un sistema triangular.
+            Su solución se encuentra comenzando por la última fila
+            y avanzando hacia arriba.
+          </p>
+
+          <div class="dato">
+            <h3>¿Cuándo se utiliza?</h3>
+            <p>
+              Es útil para resolver sistemas de varias ecuaciones
+              y varias incógnitas, especialmente cuando se trabaja
+              con matrices y se busca reducir el número de cálculos
+              mediante eliminación progresiva.
+            </p>
+          </div>
+
+        </article>
+
+        <!-- GAUSS JORDAN -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>MÉTODO 3</span>
+            <h3>Eliminación de Gauss-Jordan</h3>
+          </header>
+
+          <p>
+            El método de Gauss-Jordan es una extensión del método
+            de Gauss. Utiliza las mismas operaciones elementales
+            entre filas, pero continúa el proceso hasta obtener
+            una <strong>matriz escalonada reducida</strong>.
+          </p>
+
+          <p>
+            A diferencia del método de Gauss, no solamente se
+            eliminan los elementos que están debajo de los pivotes,
+            sino también los que están encima. Además, cada pivote
+            se transforma en uno.
+          </p>
+
+          <h4>Procedimiento del método de Gauss-Jordan</h4>
+
+          <ol class="pasos">
+
+            <li>
+              <strong>Construir la matriz aumentada.</strong>
+              Se representan los coeficientes y los términos
+              independientes.
+            </li>
+
+            <li>
+              <strong>Seleccionar los pivotes.</strong>
+              Se identifica un elemento distinto de cero
+              en cada columna correspondiente a una incógnita.
+            </li>
+
+            <li>
+              <strong>Convertir los pivotes en uno.</strong>
+              Se divide la fila entre el valor del pivote,
+              siempre que este sea distinto de cero.
+            </li>
+
+            <li>
+              <strong>Crear ceros debajo de los pivotes.</strong>
+              Se utilizan operaciones elementales para eliminar
+              los elementos inferiores.
+            </li>
+
+            <li>
+              <strong>Crear ceros encima de los pivotes.</strong>
+              Se continúa con las operaciones entre filas
+              hasta conseguir que cada columna de pivote
+              tenga ceros en las demás posiciones.
+            </li>
+
+            <li>
+              <strong>Leer los resultados.</strong>
+              Cuando se obtiene la forma escalonada reducida,
+              los valores de las incógnitas se identifican
+              directamente en la matriz.
+            </li>
+
+          </ol>
+
+          <h4>Ejemplo de matriz escalonada reducida</h4>
+
+          <div class="mat-linea">
+            <table class="matriz">
+              <tbody>
+                <tr>
+                  <td>1</td><td>0</td><td>0</td><td class="aug">2</td>
+                </tr>
+                <tr>
+                  <td>0</td><td>1</td><td>0</td><td class="aug">3</td>
+                </tr>
+                <tr>
+                  <td>0</td><td>0</td><td>1</td><td class="aug">4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            La matriz permite identificar directamente:
+            <strong>x = 2, y = 3, z = 4.</strong>
+          </p>
+
+          <div class="dato">
+            <h3>¿Cuándo se utiliza?</h3>
+            <p>
+              Es conveniente cuando se necesita obtener una
+              representación reducida del sistema y leer
+              directamente sus soluciones, sin realizar
+              sustitución hacia atrás.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 6. FÓRMULAS ===== -->
+    <section class="bloque" id="formulas">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">5</span>
+          <h2>Fórmulas y representación matricial</h2>
+        </div>
+
+        <div class="grid-3 formulas">
+
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">SISTEMA GENERAL</span>
+
+            <div class="formula-caja">
+              a₁₁x₁ + a₁₂x₂ + ... + a₁ₙxₙ = b₁
+            </div>
+
+            <p>
+              Representa una ecuación lineal con n incógnitas.
+              Los coeficientes indican los números que multiplican
+              a cada variable.
+            </p>
+          </article>
+
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">FORMA MATRICIAL</span>
+
+            <div class="formula-caja">
+              A · X = B
+            </div>
+
+            <p>
+              A representa la matriz de coeficientes,
+              X el vector de incógnitas y B el vector
+              de términos independientes.
+            </p>
+          </article>
+
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">SUSTITUCIÓN HACIA ATRÁS</span>
+
+            <div class="formula-caja">
+              xᵢ = (bᵢ - Σ aᵢⱼxⱼ) / aᵢᵢ
+            </div>
+
+            <p>
+              Permite calcular las incógnitas comenzando
+              por la última ecuación del sistema triangular.
+            </p>
+          </article>
+
+        </div>
+
+        <h3 class="subtitulo">Representación de una matriz aumentada</h3>
+
+        <p class="texto-intro">
+          Para representar un sistema de ecuaciones mediante
+          una matriz aumentada, se colocan los coeficientes
+          de cada incógnita en columnas y los términos
+          independientes en la última columna.
+        </p>
+
+        <div class="mat-linea">
+          <table class="matriz">
+            <tbody>
+              <tr>
+                <td>2</td><td>3</td><td class="aug">13</td>
+              </tr>
+              <tr>
+                <td>4</td><td>-1</td><td class="aug">5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="nota-tabla">
+          Corresponde al sistema 2x + 3y = 13 y 4x - y = 5.
+          La última columna contiene los términos independientes.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ===== 7. INTERPRETACIÓN VISUAL ===== -->
+    <section class="bloque claro" id="visual">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">6</span>
+          <h2>Interpretación de las soluciones</h2>
+        </div>
+
+        <p class="texto-intro">
+          Un sistema de ecuaciones puede presentar tres situaciones
+          diferentes dependiendo de la relación entre sus ecuaciones.
+          Estas posibilidades también se pueden interpretar
+          geométricamente mediante rectas en el plano.
+        </p>
+
+        <h3 class="subtitulo">Interpretación mediante matrices</h3>
+
+        <div class="grid-3 espacio-arriba">
+
+          <div class="dato">
+            <h3>Solución única</h3>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr><td>1</td><td>0</td><td class="aug">2</td></tr>
+                  <tr><td>0</td><td>1</td><td class="aug">3</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Cada incógnita tiene un pivote.
+              Existe una solución determinada.
+            </p>
+          </div>
+
+          <div class="dato dato-alerta">
+            <h3>Sin solución</h3>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr><td>1</td><td>0</td><td class="aug">2</td></tr>
+                  <tr><td>0</td><td>0</td><td class="aug">5</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              La segunda fila representa 0 = 5,
+              lo cual es imposible.
+            </p>
+          </div>
+
+          <div class="dato">
+            <h3>Infinitas soluciones</h3>
+
+            <div class="mat-linea">
+              <table class="matriz">
+                <tbody>
+                  <tr><td>1</td><td>2</td><td class="aug">4</td></tr>
+                  <tr><td>0</td><td>0</td><td class="aug">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              La segunda fila no agrega información.
+              Existe una variable libre.
+            </p>
+          </div>
+
+        </div>
+
+        <p class="nota-tabla">
+          Una fila de ceros por sí sola no garantiza infinitas
+          soluciones: también debe comprobarse que no existan
+          contradicciones y que haya al menos una variable libre.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ===== 8. EJEMPLOS RESUELTOS ===== -->
+    <section class="bloque" id="ejemplos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">7</span>
+          <h2>Ejemplos resueltos</h2>
+        </div>
+
+        <!-- EJEMPLO 1 -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>EJEMPLO 1</span>
+            <h3>Método de reducción (2 × 2)</h3>
+          </header>
+
+          <p class="enunciado">
+            Resuelve el sistema:
+            <br>
+            <b>(1)  2x + 3y = 13</b>
+            <br>
+            <b>(2)  4x - y = 5</b>
+          </p>
+
+          <ol class="pasos">
+
+            <li>
+              <strong>Elegimos la incógnita que vamos a eliminar.</strong>
+              <br>
+              Eliminamos y porque sus coeficientes son +3 y -1.
+            </li>
+
+            <li>
+              <strong>Igualamos los coeficientes.</strong>
+              <br>
+              Multiplicamos toda la ecuación (2) por 3:
+              <br>
+              3(4x - y) = 3(5)
+              <br>
+              <b>(3)  12x - 3y = 15</b>
+            </li>
+
+            <li>
+              <strong>Sumamos las ecuaciones (1) y (3).</strong>
+              <br>
+              2x + 12x + 3y - 3y = 13 + 15
+              <br>
+              14x = 28
+            </li>
+
+            <li>
+              <strong>Despejamos x.</strong>
+              <br>
+              x = 28 / 14
+              <br>
+              <b>x = 2</b>
+            </li>
+
+            <li>
+              <strong>Sustituimos en la ecuación (2).</strong>
+              <br>
+              4(2) - y = 5
+              <br>
+              8 - y = 5
+              <br>
+              <b>y = 3</b>
+            </li>
+
+            <li>
+              <strong>Comprobamos los resultados.</strong>
+              <br>
+              (1) 2(2) + 3(3) = 4 + 9 = 13
+              <br>
+              (2) 4(2) - 3 = 8 - 3 = 5
+              <br>
+              <b>Solución: x = 2, y = 3.</b>
+            </li>
+
+          </ol>
+        </article>
+
+        <!-- EJEMPLO 2 -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>EJEMPLO 2</span>
+            <h3>Método de Gauss (3 × 3)</h3>
+          </header>
+
+          <p class="enunciado">
+            Resuelve el siguiente sistema:
+            <br>
+            <b>x + y + z = 6</b>
+            <br>
+            <b>2x - y + z = 3</b>
+            <br>
+            <b>x + 2y - z = 2</b>
+          </p>
+
+          <ol class="pasos">
+
+            <li>
+              <strong>Construimos la matriz aumentada.</strong>
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>1</td><td>1</td><td class="aug">6</td></tr>
+                    <tr><td>2</td><td>-1</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>1</td><td>2</td><td>-1</td><td class="aug">2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Hacemos ceros debajo del primer pivote.</strong>
+              <br>
+              Aplicamos:
+              <br>
+              F₂ ← F₂ - 2F₁
+              <br>
+              F₃ ← F₃ - F₁
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>1</td><td>1</td><td class="aug">6</td></tr>
+                    <tr><td>0</td><td>-3</td><td>-1</td><td class="aug">-9</td></tr>
+                    <tr><td>0</td><td>1</td><td>-2</td><td class="aug">-4</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Intercambiamos las filas F₂ ↔ F₃.</strong>
+              <br>
+              De esta manera conseguimos un pivote igual a 1
+              en la segunda fila.
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>1</td><td>1</td><td class="aug">6</td></tr>
+                    <tr><td>0</td><td>1</td><td>-2</td><td class="aug">-4</td></tr>
+                    <tr><td>0</td><td>-3</td><td>-1</td><td class="aug">-9</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Eliminamos el elemento debajo del segundo pivote.</strong>
+              <br>
+              Aplicamos:
+              <br>
+              F₃ ← F₃ + 3F₂
+              <br>
+              (0, -3, -1 | -9) + 3(0, 1, -2 | -4)
+              <br>
+              (0, 0, -7 | -21)
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>1</td><td>1</td><td class="aug">6</td></tr>
+                    <tr><td>0</td><td>1</td><td>-2</td><td class="aug">-4</td></tr>
+                    <tr><td>0</td><td>0</td><td>-7</td><td class="aug">-21</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              La matriz ya tiene forma escalonada.
+            </li>
+
+            <li>
+              <strong>Aplicamos sustitución hacia atrás.</strong>
+              <br>
+              Última ecuación:
+              <br>
+              -7z = -21 → z = <b>3</b>
+              <br><br>
+
+              Segunda ecuación:
+              <br>
+              y - 2(3) = -4
+              <br>
+              y - 6 = -4 → y = <b>2</b>
+              <br><br>
+
+              Primera ecuación:
+              <br>
+              x + 2 + 3 = 6
+              <br>
+              x = <b>1</b>
+            </li>
+
+            <li>
+              <strong>Comprobamos.</strong>
+              <br>
+              1 + 2 + 3 = 6
+              <br>
+              2(1) - 2 + 3 = 3
+              <br>
+              1 + 2(2) - 3 = 2
+              <br>
+              <b>Solución: x = 1, y = 2, z = 3.</b>
+            </li>
+
+          </ol>
+        </article>
+
+        <!-- EJEMPLO 3 -->
+        <article class="ejemplo">
+
+          <header class="ejemplo-cab">
+            <span>EJEMPLO 3</span>
+            <h3>Método de Gauss-Jordan (3 × 3)</h3>
+          </header>
+
+          <p class="enunciado">
+            Resuelve el sistema:
+            <br>
+            <b>x + 2y + z = 3</b>
+            <br>
+            <b>2x + y + z = 6</b>
+            <br>
+            <b>x - y + 2z = 9</b>
+          </p>
+
+          <ol class="pasos">
+
+            <li>
+              <strong>Construimos la matriz aumentada.</strong>
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>2</td><td>1</td><td>1</td><td class="aug">6</td></tr>
+                    <tr><td>1</td><td>-1</td><td>2</td><td class="aug">9</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Eliminamos los elementos debajo del primer pivote.</strong>
+              <br>
+              F₂ ← F₂ - 2F₁
+              <br>
+              F₃ ← F₃ - F₁
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>-3</td><td>-1</td><td class="aug">0</td></tr>
+                    <tr><td>0</td><td>-3</td><td>1</td><td class="aug">6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Eliminamos el elemento debajo del segundo pivote.</strong>
+              <br>
+              F₃ ← F₃ - F₂
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>-3</td><td>-1</td><td class="aug">0</td></tr>
+                    <tr><td>0</td><td>0</td><td>2</td><td class="aug">6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Convertimos el tercer pivote en uno.</strong>
+              <br>
+              F₃ ← F₃ / 2
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>-3</td><td>-1</td><td class="aug">0</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td class="aug">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Hacemos cero el elemento superior del tercer pivote.</strong>
+              <br>
+              F₂ ← F₂ + F₃
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>-3</td><td>0</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td class="aug">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Convertimos el segundo pivote en uno.</strong>
+              <br>
+              F₂ ← F₂ / (-3)
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>1</td><td class="aug">3</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td class="aug">-1</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td class="aug">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Hacemos cero el elemento superior del tercer pivote.</strong>
+              <br>
+              F₁ ← F₁ - F₃
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>0</td><td class="aug">0</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td class="aug">-1</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td class="aug">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+
+            <li>
+              <strong>Eliminamos el elemento superior del segundo pivote.</strong>
+              <br>
+              F₁ ← F₁ - 2F₂
+
+              <div class="mat-linea">
+                <table class="matriz">
+                  <tbody>
+                    <tr><td>1</td><td>0</td><td>0</td><td class="aug">2</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td class="aug">-1</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td class="aug">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <strong>
+                Resultado: x = 2, y = -1, z = 3.
+              </strong>
+            </li>
+
+            <li>
+              <strong>Comprobamos los resultados.</strong>
+              <br>
+              2 + 2(-1) + 3 = 3
+              <br>
+              2(2) + (-1) + 3 = 6
+              <br>
+              2 - (-1) + 2(3) = 9
+              <br>
+              <b>Las tres ecuaciones se cumplen.</b>
+            </li>
+
+          </ol>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 9. DATOS IMPORTANTES ===== -->
+    <section class="bloque claro" id="datos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">8</span>
+          <h2>Datos importantes</h2>
+        </div>
+
+        <div class="grid-4">
+
+          <div class="dato">
+            <h3>Aplicaciones</h3>
+            <p>
+              Se utilizan en ingeniería, economía, informática,
+              estadística y diferentes áreas científicas.
+            </p>
+          </div>
+
+          <div class="dato dato-alerta">
+            <h3>Errores frecuentes</h3>
+            <ul>
+              <li>Olvidar multiplicar el término independiente.</li>
+              <li>Confundir los signos positivos y negativos.</li>
+              <li>Modificar incorrectamente una fila.</li>
+              <li>No comprobar los resultados.</li>
+            </ul>
+          </div>
+
+          <div class="dato">
+            <h3>Recomendaciones</h3>
+            <p>
+              Identifica correctamente los pivotes, realiza
+              las operaciones ordenadamente y verifica cada
+              transformación de la matriz.
+            </p>
+          </div>
+
+          <div class="dato">
+            <h3>Recuerda</h3>
+            <p>
+              Gauss termina en matriz escalonada.
+              Gauss-Jordan termina en matriz escalonada reducida.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+   <!-- CALCULADORA -->
+<section class="bloque" id="herramienta">
+  <div class="contenedor">
+
+    <div class="panel-oscuro">
+
+      <div class="contenido-herramienta">
+
+        <!-- TEXTO -->
+        <div class="texto-herramienta">
+          <span class="mini-etiqueta claro">CALCULADORA</span>
+
+          <h2>Resolvedor de sistemas</h2>
+
+          <p>
+            Utiliza esta herramienta para resolver sistemas
+            de 2 a 6 ecuaciones mediante los métodos de Gauss
+            y Gauss-Jordan.
+          </p>
+
+          <a href="calculadora-sistemas.html" class="boton">
+            Abrir calculadora de sistemas
+          </a>
+        </div>
+
+        <!-- IMAGEN -->
+        <div class="imagen-herramienta">
+          <img src="9-17-sistemas-de-ecuaciones-gauss-jordan.webp"
+               alt="Calculadora de sistemas de ecuaciones">
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ===== 11. EVALUACIÓN ===== -->
+    <section class="bloque claro" id="evaluacion">
+      <div class="contenedor">
+
+        <div class="caja-evaluacion">
+
+          <div>
+            <span class="mini-etiqueta">EVALUACIÓN</span>
+
+            <h2>Comprueba lo que aprendiste</h2>
+
+            <p>
+              Evalúa tus conocimientos sobre sistemas de ecuaciones,
+              matrices escalonadas, reducción, eliminación de Gauss
+              y Gauss-Jordan.
+            </p>
+          </div>
+
+          <a class="boton boton-principal btn-externo"
+             data-enlace="cuestionario del Tema 3"
+             href="#"
+             target="_blank"
+             rel="noopener">
+            INICIAR
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="pie-tema">ÁLGEBRA PARA TODOS</footer>
+
+
+</body>
+</html>

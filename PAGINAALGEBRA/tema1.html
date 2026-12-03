@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>Tema 1: Teoría de errores | ÁLGEBRA PARA TODOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- 1) Tu hoja de estilos original (NO se modifica) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- 2) Estilos nuevos para las páginas de temas -->
+  <link rel="stylesheet" href="temas.css">
+</head>
+
+<!-- La clase "tema-coral" define los colores de este tema.
+     En los otros temas cambiarás solo esta clase (tema-azul, tema-violeta, etc.) -->
+<body class="pagina-tema tema-coral">
+
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio" aria-label="Ir al inicio">
+      <span class="simbolo-marca">∑</span><span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== PORTADA DEL TEMA ===== -->
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+        <div>
+          <span class="etiqueta-tema">TEMA 1</span>
+          <span>Teoría de errores</span>
+          <p>Aprende a medir qué tan cerca está un valor aproximado del valor real.</p>
+          <div class="chips">
+            <span>Error absoluto</span>
+            <span>Error relativo</span>
+            <span>Error porcentual</span>
+          </div>
+        </div>
+        <div class="hero-simbolo" aria-hidden="true">±</div>
+      </div>
+    </section>
+
+    <!-- Índice rápido -->
+    <nav class="indice-tema" aria-label="Contenido del tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#formulas">Fórmulas</a>
+        <a href="#visual">Visual</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#datos">Datos</a>
+        <a href="#herramienta">Calculadora</a>
+        <a href="#evaluacion">Evaluación</a>
+      </div>
+    </nav>
+
+    <!-- ===== 1. INTRODUCCIÓN ===== -->
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">1</span><h2>Introducción</h2></div>
+        <p class="texto-intro">
+          Es la diferencia absoluta entre el valor exacto y el aproximado.
+          En la práctica casi nunca trabajamos con valores exactos: medimos con instrumentos,
+          redondeamos y las computadoras guardan los números con cifras limitadas.
+          La <strong>teoría de errores</strong> nos dice <strong>cuánto nos equivocamos</strong>
+          al usar un valor aproximado en lugar del valor real.
+        </p>
+        <div class="grid-3">
+          <div class="tarjeta-info"><div class="icono-info">📏</div><h3>Mediciones</h3><p>Ninguna medida es perfecta: siempre hay una diferencia con el valor real.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">💻</div><h3>Computadoras</h3><p>Los números se redondean al guardarlos, y esos pequeños errores se acumulan.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">🧮</div><h3>Métodos numéricos</h3><p>Los siguientes temas dan resultados aproximados; aquí aprendes a evaluarlos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. CONCEPTOS ===== -->
+    <section class="bloque claro" id="conceptos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">2</span><h2>Conceptos importantes</h2></div>
+        <div class="grid-3">
+          <div class="tarjeta-concepto">
+            <h3>Valor real</h3>
+            <p>Es el valor exacto o verdadero de una cantidad. Se representa como <b>V<sub>real</sub></b>.</p>
+            <small>Ej.: un tornillo mide exactamente 50 mm.</small>
+          </div>
+          <div class="tarjeta-concepto">
+            <h3>Valor aproximado</h3>
+            <p>Es el valor que obtenemos al medir, redondear o calcular. Se representa como <b>V<sub>aprox</sub></b>.</p>
+            <small>Ej.: al medirlo con una regla leemos 48.5 mm.</small>
+          </div>
+          <div class="tarjeta-concepto">
+            <h3>Error</h3>
+            <p>Es la diferencia entre el valor real y el valor aproximado. Nos dice qué tan lejos estamos.</p>
+            <small>Se puede expresar de tres formas (absoluto, relativo y porcentual).</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. FÓRMULAS ===== -->
+    <section class="bloque" id="formulas">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">3</span><h2>Fórmulas</h2></div>
+
+        <div class="grid-3 formulas">
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">ERROR ABSOLUTO</span>
+            <div class="formula-caja">E<sub>a</sub> = | V<sub>real</sub> − V<sub>aprox</sub> |</div>
+            <p><b>Úsala cuando</b> quieras saber cuánto se equivocó la medida, en las mismas unidades de la medida (mm, m, kg…).</p>
+          </article>
+
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">ERROR RELATIVO</span>
+            <div class="formula-caja">
+              E<sub>r</sub> =
+              <span class="fraccion"><span>E<sub>a</sub></span><span>| V<sub>real</sub> |</span></span>
+            </div>
+            <p><b>Úsala cuando</b> quieras comparar la calidad de dos mediciones. No tiene unidades.</p>
+          </article>
+
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">ERROR RELATIVO PORCENTUAL</span>
+            <div class="formula-caja">E<sub>r%</sub> = E<sub>r</sub> × 100 %</div>
+            <p><b>Úsala cuando</b> quieras expresar el error como porcentaje, que es más fácil de interpretar.</p>
+          </article>
+        </div>
+
+        <div class="tabla-scroll">
+          <table class="tabla-simbolos">
+            <thead><tr><th>Símbolo</th><th>Se lee</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td>V<sub>real</sub></td><td>valor real</td><td>Valor exacto de la cantidad</td></tr>
+              <tr><td>V<sub>aprox</sub></td><td>valor aproximado</td><td>Valor medido o calculado</td></tr>
+              <tr><td>E<sub>a</sub></td><td>error absoluto</td><td>Distancia entre ambos valores</td></tr>
+              <tr><td>E<sub>r</sub></td><td>error relativo</td><td>Error absoluto comparado con el tamaño del valor real</td></tr>
+              <tr><td>| &nbsp; |</td><td>valor absoluto</td><td>Quita el signo: el resultado nunca es negativo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. RECURSOS VISUALES ===== -->
+    <section class="bloque claro" id="visual">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">4</span><h2>Mira el error</h2></div>
+
+        <div class="grid-2">
+          <figure class="figura">
+            <svg viewBox="0 0 640 175" role="img" aria-label="Recta numérica con el valor aproximado 48.5, el valor real 50 y el error absoluto 1.5 entre ambos">
+              <line x1="30" y1="95" x2="610" y2="95" class="svg-eje"/>
+              <line x1="330" y1="85" x2="330" y2="105" class="svg-eje"/>
+              <line x1="450" y1="85" x2="450" y2="105" class="svg-eje"/>
+
+              <circle cx="330" cy="95" r="9" class="svg-aprox"/>
+              <circle cx="450" cy="95" r="9" class="svg-real"/>
+
+              <text x="330" y="50" text-anchor="middle" class="svg-num">48.5</text>
+              <text x="330" y="70" text-anchor="middle" class="svg-etq">V aproximado</text>
+              <text x="450" y="50" text-anchor="middle" class="svg-num">50</text>
+              <text x="450" y="70" text-anchor="middle" class="svg-etq">V real</text>
+
+              <path d="M330 122 v10 h120 v-10" class="svg-llave"/>
+              <text x="390" y="156" text-anchor="middle" class="svg-etq">Error absoluto Eₐ = 1.5</text>
+            </svg>
+            <figcaption>Ejemplo 1 sobre la recta numérica (esquema sin escala exacta). El error absoluto es la <b>distancia</b> entre los dos puntos.</figcaption>
+          </figure>
+
+          <div class="tabla-scroll">
+            <table class="tabla-comparar">
+              <thead><tr><th>Error</th><th>Unidades</th><th>Sirve para…</th></tr></thead>
+              <tbody>
+                <tr><td><b>Absoluto</b></td><td>Las de la medida</td><td>Saber cuánto nos equivocamos</td></tr>
+                <tr><td><b>Relativo</b></td><td>Sin unidades</td><td>Comparar mediciones distintas</td></tr>
+                <tr><td><b>Porcentual</b></td><td>%</td><td>Interpretarlo fácilmente</td></tr>
+              </tbody>
+            </table>
+            <p class="nota-tabla">Mismo error absoluto, distinto tamaño: el relativo es el que dice si el error es grande o pequeño.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. EJEMPLOS RESUELTOS ===== -->
+    <section class="bloque" id="ejemplos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">5</span><h2>Ejemplos resueltos</h2></div>
+
+        <!-- Ejemplo 1 -->
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 1</span><h3>El tornillo</h3></header>
+          <p class="enunciado">Un tornillo mide realmente <b>50 mm</b>. Al medirlo con una regla se obtiene <b>48.5 mm</b>. Calcula el error absoluto, el error relativo y el error relativo porcentual.</p>
+          <ol class="pasos">
+            <li><strong>Identificamos los datos.</strong><br>V<sub>real</sub> = 50 mm &nbsp;·&nbsp; V<sub>aprox</sub> = 48.5 mm</li>
+            <li><strong>Error absoluto.</strong><br>E<sub>a</sub> = |V<sub>real</sub> − V<sub>aprox</sub>| = |50 − 48.5| = |1.5| = <b>1.5 mm</b></li>
+            <li><strong>Error relativo.</strong><br>E<sub>r</sub> = E<sub>a</sub> / |V<sub>real</sub>| = 1.5 / 50 = <b>0.03</b></li>
+            <li><strong>Error relativo porcentual.</strong><br>E<sub>r%</sub> = 0.03 × 100 % = <b>3 %</b></li>
+            <li><strong>Interpretación.</strong><br>La medida se aleja un 3 % del valor real.</li>
+          </ol>
+        </article>
+
+        <!-- Ejemplo 2 -->
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO 2</span><h3>¿Cuál medición es peor?</h3></header>
+          <p class="enunciado">
+            Dos mediciones tienen el mismo error de 1 metro, pero en cosas distintas:<br>
+            <b>A</b> una calle de 100 m se midió como 99 m.<br>
+            <b>B</b> una tabla de 5 m se midió como 4 m.<br>
+            Calcula los tres errores de cada una y compara.
+          </p>
+
+          <div class="grid-2 dos-casos">
+            <div class="caso">
+              <h4>Medición A</h4>
+              <ol class="pasos">
+                <li><strong>Datos.</strong><br>V<sub>real</sub> = 100 m · V<sub>aprox</sub> = 99 m</li>
+                <li><strong>E<sub>a</sub></strong> = |100 − 99| = <b>1 m</b></li>
+                <li><strong>E<sub>r</sub></strong> = 1 / 100 = <b>0.01</b></li>
+                <li><strong>E<sub>r%</sub></strong> = 0.01 × 100 % = <b>1 %</b></li>
+              </ol>
+            </div>
+            <div class="caso">
+              <h4>Medición B</h4>
+              <ol class="pasos">
+                <li><strong>Datos.</strong><br>V<sub>real</sub> = 5 m · V<sub>aprox</sub> = 4 m</li>
+                <li><strong>E<sub>a</sub></strong> = |5 − 4| = <b>1 m</b></li>
+                <li><strong>E<sub>r</sub></strong> = 1 / 5 = <b>0.2</b></li>
+                <li><strong>E<sub>r%</sub></strong> = 0.2 × 100 % = <b>20 %</b></li>
+              </ol>
+            </div>
+          </div>
+
+          <p class="conclusion"><b>Conclusión:</b> ambas tienen E<sub>a</sub> = 1 m, pero la medición B es mucho peor (20 % frente a 1 %). Por eso el error relativo sirve para comparar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 7. DATOS IMPORTANTES ===== -->
+    <section class="bloque" id="datos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">7</span><h2>Datos importantes</h2></div>
+        <div class="grid-4">
+          <div class="dato"><h3>🎯 Aplicaciones</h3><p>Control de calidad, ingeniería, programación y cualquier cálculo con aproximaciones.</p></div>
+          <div class="dato dato-alerta"><h3>⚠️ Errores frecuentes</h3>
+            <ul>
+              <li>Olvidar el valor absoluto.</li>
+              <li>Dividir entre V<sub>aprox</sub> en vez de V<sub>real</sub>.</li>
+              <li>Olvidar multiplicar por 100.</li>
+              <li>Mezclar unidades (m con cm).</li>
+            </ul>
+          </div>
+          <div class="dato"><h3>💡 Consejos</h3><p>Escribe siempre los datos primero y revisa que los dos valores estén en la misma unidad.</p></div>
+          <div class="dato"><h3>📌 Recuerda</h3><p>Si V<sub>real</sub> = 0, el error relativo no se puede calcular porque no se puede dividir entre cero.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HERRAMIENTA PYTHON ===== -->
+    <section class="bloque claro" id="herramienta">
+      <div class="contenedor">
+        <div class="panel-oscuro">
+          <div>
+            <span class="mini-etiqueta claro">HERRAMIENTA EN PYTHON</span>
+            <h2>Calculadora de errores</h2>
+            <p>Escribe el valor real y el aproximado; el programa calcula los tres errores y te muestra el procedimiento paso a paso.</p>
+            <ol class="como-usar">
+              <li>Abre el programa en Google Colab.</li>
+              <li>Presiona el botón ▶ de la celda de código.</li>
+              <li>Escribe los valores cuando te los pida.</li>
+            </ol>
+
+            <a class="boton boton-claro btn-externo"
+            data-enlace="Colab del Tema 1"
+             href="https://colab.research.google.com/drive/1MsRhf6plora272X5RED4vP8qqV71FiS9?usp=sharing"
+              target="_blank"
+              rel="noopener">
+              Abrir calculadora de errores
+            </a>
+          </div>
+
+          <pre class="salida-ejemplo" aria-label="Ejemplo de salida del programa">Valor real: 50
+Valor aproximado: 48.5
+
+PASO 1 - Error absoluto
+  Ea = |50 - 48.5| = 1.5
+PASO 2 - Error relativo
+  Er = 1.5 / 50 = 0.03
+PASO 3 - Error porcentual
+  Er% = 0.03 x 100 = 3 %</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPRUEBA LO QUE APRENDISTE ===== -->
+    <section class="bloque" id="evaluacion">
+      <div class="contenedor">
+        <div class="caja-evaluacion">
+          <div>
+            <span class="mini-etiqueta">EVALUACIÓN</span>
+            <h2>Comprueba lo que aprendiste</h2>
+            <p>Responde el cuestionario.</p>
+          </div>
+
+          <a class="boton boton-principal btn-externo" data-enlace="cuestionario del Tema 1"
+             href="#" target="_blank" rel="noopener">INICIAR</a>
+
+        </div>
+
+    </section>
+
+  </main>
+
+  <footer class="pie-tema">ÁLGEBRA PARA TODOS</footer>
+
+
+</body>
+</html>

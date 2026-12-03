@@ -1,0 +1,677 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+
+  <title>Tema 2: Ecuaciones no lineales | ÁLGEBRA PARA TODOS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="temas-extras.css">
+
+</head>
+
+<body class="pagina-tema tema-azul">
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio">
+      <span class="simbolo-marca">∑</span>
+      <span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== PORTADA ===== -->
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+
+        <div>
+          <span class="etiqueta-tema">TEMA 2</span>
+
+          <h1>Solución de ecuaciones <span>no lineales</span></h1>
+
+          <p>
+            Aprende a encontrar raíces aproximadas mediante métodos
+            numéricos y descubre cómo las matemáticas pueden resolver
+            problemas que no tienen una solución directa.
+          </p>
+
+          <div class="chips">
+            <span>Bisección</span>
+            <span>Newton-Raphson</span>
+            <span>Punto fijo</span>
+          </div>
+        </div>
+
+        <div class="hero-simbolo" aria-hidden="true">√</div>
+
+      </div>
+    </section>
+
+    <!-- ===== ÍNDICE ===== -->
+    <nav class="indice-tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#biseccion">Bisección</a>
+        <a href="#newton">Newton-Raphson</a>
+        <a href="#punto-fijo">Punto Fijo</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#minijuego">Minidesafio</a>
+        <a href="#kahoot">Evaluación</a>
+      </div>
+    </nav>
+
+    <!-- ===== INTRODUCCIÓN ===== -->
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">1</span>
+          <h2>Introducción</h2>
+        </div>
+
+        <p class="texto-intro">
+          Las ecuaciones no lineales son aquellas que contienen expresiones
+          como potencias, raíces o funciones trigonométricas. Algunas no
+          pueden resolverse fácilmente mediante despejes algebraicos.
+          Por eso utilizamos métodos numéricos que permiten encontrar
+          soluciones aproximadas mediante iteraciones.
+        </p>
+
+        <div class="grid-3">
+
+          <div class="tarjeta-info">
+            <div class="icono-info">🔍</div>
+            <h3>Encontrar raíces</h3>
+            <p>
+              Buscamos el valor de x que hace que f(x) sea igual a cero.
+            </p>
+          </div>
+
+          <div class="tarjeta-info">
+            <div class="icono-info">🔁</div>
+            <h3>Iteraciones</h3>
+            <p>
+              Repetimos cálculos para acercarnos cada vez más a la solución.
+            </p>
+          </div>
+
+          <div class="tarjeta-info">
+            <div class="icono-info">⚙️</div>
+            <h3>Aplicaciones</h3>
+            <p>
+              Se utilizan en ingeniería, física, circuitos y diferentes
+              problemas científicos.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONCEPTOS ===== -->
+    <section class="bloque claro" id="conceptos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">2</span>
+          <h2>Conceptos importantes</h2>
+        </div>
+
+        <div class="grid-4">
+
+          <div class="tarjeta-concepto">
+            <h3>Raíz</h3>
+            <p>Es el valor que cumple f(x) = 0.</p>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Iteración</h3>
+            <p>Es cada repetición del procedimiento numérico.</p>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Tolerancia</h3>
+            <p>Es el error máximo permitido para detener los cálculos.</p>
+          </div>
+
+          <div class="tarjeta-concepto">
+            <h3>Aproximación</h3>
+            <p>Es un valor cercano a la solución exacta.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOS TRES MÉTODOS ===== -->
+    <section class="bloque" id="metodos">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">3</span>
+          <h2>Métodos numéricos</h2>
+        </div>
+
+        <p class="texto-intro">
+          Estudia cada método por separado. Encontrarás su fórmula,
+          explicación, ejemplo resuelto, ejercicio y programa en Python.
+        </p>
+
+        <div class="metodos-contenedor">
+
+          <!-- ===== MÉTODO 1: BISECCIÓN ===== -->
+          <article class="metodo-completo" id="biseccion">
+
+            <span class="metodo-etiqueta">1</span>
+            <h3>Método de Bisección</h3>
+
+            <p>
+              El método de bisección permite encontrar una raíz dividiendo
+              repetidamente un intervalo en dos partes iguales. Para
+              utilizarlo, la función debe cambiar de signo entre los
+              extremos del intervalo y ser continua en él.
+            </p>
+
+            <div class="formula-destacada">
+              c = (a + b) / 2
+            </div>
+
+            <h4>¿Cómo funciona?</h4>
+
+            <ol class="pasos">
+              <li>Elegimos un intervalo [a, b].</li>
+              <li>Comprobamos que f(a) y f(b) tengan signos diferentes.</li>
+              <li>Calculamos el punto medio c.</li>
+              <li>Evaluamos f(c) y elegimos la mitad que conserva el cambio de signo.</li>
+              <li>Repetimos hasta alcanzar la tolerancia deseada.</li>
+            </ol>
+
+            <div class="ejemplo-pasos">
+              <h4>Ejemplo resuelto</h4>
+
+              <p>
+                Encontrar una raíz de f(x) = x³ − x − 2 en el intervalo [1, 2].
+                Realizaremos dos iteraciones.
+              </p>
+
+              <ol class="pasos">
+                <li>
+                  Evaluamos los extremos:<br>
+                  f(1) = 1 − 1 − 2 = <b>−2</b><br>
+                  f(2) = 8 − 2 − 2 = <b>4</b>
+                </li>
+
+                <li>
+                  Primera iteración:<br>
+                  c = (1 + 2) / 2 = <b>1.5</b><br>
+                  f(1.5) = 3.375 − 1.5 − 2 = <b>−0.125</b><br>
+                  Nuevo intervalo: [1.5, 2].
+                </li>
+
+                <li>
+                  Segunda iteración:<br>
+                  c = (1.5 + 2) / 2 = <b>1.75</b><br>
+                  f(1.75) = 5.359375 − 1.75 − 2 = <b>1.609375</b><br>
+                  Nuevo intervalo: [1.5, 1.75].
+                </li>
+              </ol>
+
+              <p>
+                <b>Resultado:</b> después de dos iteraciones, el punto medio
+                es 1.625. Seguimos repitiendo el proceso para mejorar la
+                aproximación.
+              </p>
+            </div>
+
+            <div class="ejercicio-metodo">
+              <h4>Ahora inténtalo tú</h4>
+              <p>
+                Utiliza bisección para f(x) = x² − 9 en el intervalo [2, 4].
+                Calcula el primer punto medio.
+              </p>
+
+              <details>
+                <summary>Ver respuesta</summary>
+                <p>c = (2 + 4) / 2 = <b>3</b>.</p>
+              </details>
+            </div>
+
+          </article>
+
+          <!-- ===== MÉTODO 2: NEWTON ===== -->
+          <article class="metodo-completo" id="newton">
+
+            <span class="metodo-etiqueta">2</span>
+            <h3>Método de Newton-Raphson</h3>
+
+            <p>
+              Newton-Raphson utiliza la derivada de una función para
+              aproximar sus raíces. Parte de un valor inicial y utiliza
+              la recta tangente para obtener una nueva aproximación.
+            </p>
+
+            <div class="formula-destacada">
+              x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)
+            </div>
+
+            <h4>¿Cómo funciona?</h4>
+
+            <ol class="pasos">
+              <li>Elegimos un valor inicial x₀.</li>
+              <li>Calculamos la derivada f'(x).</li>
+              <li>Sustituimos los valores en la fórmula.</li>
+              <li>Obtenemos una nueva aproximación.</li>
+              <li>Repetimos hasta alcanzar la tolerancia.</li>
+            </ol>
+
+            <div class="ejemplo-pasos">
+              <h4>Ejemplo resuelto</h4>
+
+              <p>
+                Calcular √10 utilizando f(x) = x² − 10 y el valor inicial
+                x₀ = 3.
+              </p>
+
+              <ol class="pasos">
+                <li>
+                  Función y derivada:<br>
+                  f(x) = x² − 10<br>
+                  f'(x) = 2x
+                </li>
+
+                <li>
+                  Sustituimos en la fórmula:<br>
+                  x₁ = 3 − (3² − 10) / (2 × 3)<br>
+                  x₁ = 3 − (−1 / 6)<br>
+                  <b>x₁ = 3.166667</b>
+                </li>
+
+                <li>
+                  Segunda iteración:<br>
+                  x₂ = 3.166667 − (3.166667² − 10) / (2 × 3.166667)<br>
+                  <b>x₂ ≈ 3.162281</b>
+                </li>
+              </ol>
+
+              <p>
+                <b>Resultado:</b> √10 ≈ 3.162278.
+              </p>
+            </div>
+
+            <div class="ejercicio-metodo">
+              <h4>Ahora inténtalo tú</h4>
+
+              <p>
+                Utiliza Newton-Raphson para aproximar √7, con
+                f(x) = x² − 7 y x₀ = 3. Calcula x₁.
+              </p>
+
+              <details>
+                <summary>Ver respuesta</summary>
+                <p>
+                  x₁ = 3 − (9 − 7) / 6<br>
+                  x₁ = 3 − 0.3333<br>
+                  <b>x₁ ≈ 2.6667</b>
+                </p>
+              </details>
+            </div>
+
+          </article>
+
+          <!-- ===== MÉTODO 3: PUNTO FIJO ===== -->
+          <article class="metodo-completo" id="punto-fijo">
+
+            <span class="metodo-etiqueta">3</span>
+            <h3>Método del Punto Fijo</h3>
+
+            <p>
+              El método del punto fijo transforma una ecuación en la forma
+              x = g(x). Después, utiliza un valor inicial para calcular
+              nuevas aproximaciones hasta acercarse a una solución.
+            </p>
+
+            <div class="formula-destacada">
+              x<sub>n+1</sub> = g(x<sub>n</sub>)
+            </div>
+
+            <h4>¿Cómo funciona?</h4>
+
+            <ol class="pasos">
+              <li>Transformamos la ecuación a la forma x = g(x).</li>
+              <li>Elegimos un valor inicial x₀.</li>
+              <li>Sustituimos x₀ en g(x).</li>
+              <li>Utilizamos el resultado para calcular la siguiente iteración.</li>
+              <li>Repetimos hasta alcanzar la tolerancia.</li>
+            </ol>
+
+            <div class="ejemplo-pasos">
+              <h4>Ejemplo resuelto</h4>
+
+              <p>
+                Resolver aproximadamente cos(x) = x utilizando
+                el método del punto fijo con x₀ = 0.5.
+              </p>
+
+              <ol class="pasos">
+                <li>
+                  Transformamos la ecuación:<br>
+                  cos(x) = x<br>
+                  <b>g(x) = cos(x)</b>
+                </li>
+
+                <li>
+                  Primera iteración:<br>
+                  x₁ = cos(0.5)<br>
+                  <b>x₁ ≈ 0.877583</b>
+                </li>
+
+                <li>
+                  Segunda iteración:<br>
+                  x₂ = cos(0.877583)<br>
+                  <b>x₂ ≈ 0.639012</b>
+                </li>
+
+                <li>
+                  Tercera iteración:<br>
+                  x₃ = cos(0.639012)<br>
+                  <b>x₃ ≈ 0.802685</b>
+                </li>
+              </ol>
+
+              <p>
+                <b>Resultado:</b> el procedimiento continúa hasta acercarse
+                a x ≈ 0.739085. La función coseno se calcula en radianes.
+              </p>
+            </div>
+
+            <div class="ejercicio-metodo">
+              <h4>Ahora inténtalo tú</h4>
+
+              <p>
+                Utiliza g(x) = (x + 2) / 3, con x₀ = 1.
+                Calcula la primera iteración.
+              </p>
+
+              <details>
+                <summary>Ver respuesta</summary>
+                <p>
+                  x₁ = (1 + 2) / 3<br>
+                  <b>x₁ = 1</b>
+                </p>
+              </details>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!--CALCULADORA -->
+<div class="calculadora-python calculadora-unificada" id="calculadora">
+
+    <h3>Calculadora de métodos numéricos</h3>
+
+    <p>
+        ¿Quieres poner en práctica lo aprendido?
+        Utiliza nuestra calculadora y elige entre
+        Bisección, Newton-Raphson y Punto Fijo.
+    </p>
+
+    <div class="botones-python">
+        <a class="boton-python"
+           href="calculadoras_metodos_numericos.html"
+           target="_blank"
+           rel="noopener">
+            Abrir calculadora
+        </a>
+    </div>
+
+</div>
+
+    <!-- ===== COMPARACIÓN ===== -->
+    <section class="bloque claro" id="comparacion">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">4</span>
+          <h2>Comparación de los métodos</h2>
+        </div>
+
+        <div class="tabla-scroll">
+          <table class="tabla-comparar">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Bisección</th>
+                <th>Newton-Raphson</th>
+                <th>Punto fijo</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Necesita</td>
+                <td>Intervalo con cambio de signo</td>
+                <td>Derivada y valor inicial</td>
+                <td>Función g(x) y valor inicial</td>
+              </tr>
+
+              <tr>
+                <td>Fórmula</td>
+                <td>c = (a+b)/2</td>
+                <td>xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)</td>
+                <td>xₙ₊₁ = g(xₙ)</td>
+              </tr>
+
+              <tr>
+                <td>Ventaja</td>
+                <td>Es confiable si se cumplen sus condiciones</td>
+                <td>Puede converger rápidamente</td>
+                <td>Su procedimiento es sencillo</td>
+              </tr>
+
+              <tr>
+                <td>Limitación</td>
+                <td>Puede necesitar más iteraciones</td>
+                <td>Depende del valor inicial y la derivada</td>
+                <td>Puede no converger</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== MINIJUEGO ===== -->
+    <section class="bloque" id="minijuego">
+      <div class="contenedor">
+
+        <div class="titulo-bloque">
+          <span class="num-bloque">5</span>
+          <h2>Mini desafío</h2>
+        </div>
+
+        <p class="texto-intro">
+          ¡Comprueba lo que aprendiste!
+        </p>
+
+        <div class="minijuego">
+
+          <div class="pregunta-mini">
+            <h3>1. Método de Bisección</h3>
+
+            <p>
+              ¿Qué operación se realiza para encontrar el punto medio
+              del intervalo?
+            </p>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta1" value="incorrecto">
+              Multiplicar a por b.
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta1" value="correcto">
+              Sumar a y b y dividir entre 2.
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta1" value="incorrecto">
+              Restar a y b.
+            </label>
+          </div>
+
+          <div class="pregunta-mini">
+            <h3>2. Método de Newton-Raphson</h3>
+
+            <p>
+              ¿Qué elemento necesita este método además de la función?
+            </p>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta2" value="incorrecto">
+              Un intervalo obligatorio.
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta2" value="correcto">
+              La derivada de la función.
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta2" value="incorrecto">
+              Una tabla de multiplicar.
+            </label>
+          </div>
+
+          <div class="pregunta-mini">
+            <h3>3. Método del Punto Fijo</h3>
+
+            <p>
+              ¿Cuál es la fórmula de actualización de este método?
+            </p>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta3" value="incorrecto">
+              c = (a + b) / 2.
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta3" value="incorrecto">
+              xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ).
+            </label>
+
+            <label class="opcion-mini">
+              <input type="radio" name="pregunta3" value="correcto">
+              xₙ₊₁ = g(xₙ).
+            </label>
+          </div>
+
+          <button type="button" class="boton boton-principal"
+                  id="comprobar-mini">
+            Comprobar respuestas
+          </button>
+
+          <p id="resultado-mini" class="resultado-mini"
+             aria-live="polite"></p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== KAHOOT ===== -->
+    <section class="bloque claro" id="kahoot">
+      <div class="contenedor">
+
+        <div class="kahoot-panel">
+
+          <span class="mini-etiqueta claro">EVALUACIÓN INTERACTIVA</span>
+
+          <h2>¡Quieres aprender más!</h2>
+
+          <p>
+            ¿Quieres ponerte a prueba?
+            Participa en el siguiente cuestionario.
+          </p>
+
+          <a class="boton-python"
+             href="PEGA_AQUI_TU_ENLACE_KAHOOT"
+             target="_blank" rel="noopener">
+            INICIAR
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="pie-tema">ÁLGEBRA PARA TODOS</footer>
+
+</body>
+
+<script>
+  // ===== FUNCIONAMIENTO DEL MINI DESAFÍO =====
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const boton = document.getElementById("comprobar-mini");
+    const resultado = document.getElementById("resultado-mini");
+
+    boton.addEventListener("click", function () {
+
+      let puntaje = 0;
+      const totalPreguntas = 3;
+
+      // Comprobar las tres respuestas
+      for (let i = 1; i <= totalPreguntas; i++) {
+
+        const respuesta = document.querySelector(
+          'input[name="pregunta' + i + '"]:checked'
+        );
+
+        if (respuesta && respuesta.value === "correcto") {
+          puntaje++;
+        }
+      }
+
+      // Mostrar resultado
+      if (puntaje === 3) {
+        resultado.textContent =
+          "¡Excelente! Respondiste correctamente las 3 preguntas. 🎉";
+      } else if (puntaje === 2) {
+        resultado.textContent =
+          "¡Muy bien! Obtuviste 2 de 3 respuestas correctas. ¡Sigue practicando!";
+      } else if (puntaje === 1) {
+        resultado.textContent =
+          "Obtuviste 1 de 3 respuestas correctas. ¡Puedes mejorar!";
+      } else {
+        resultado.textContent =
+          "Obtuviste 0 de 3 respuestas correctas. ¡Repasa los métodos e inténtalo otra vez!";
+      }
+
+      resultado.style.display = "block";
+    });
+
+  });
+</script> 
+
+</html>
+

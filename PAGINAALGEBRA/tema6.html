@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>Tema 3: Programación lineal | ÁLGEBRA PARA TODOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temas.css">
+  <link rel="stylesheet" href="temas-nuevos.css">
+</head>
+<body class="pagina-tema tema-terracota">
+
+  <header class="barra-superior">
+    <a class="marca" href="index.html#inicio" aria-label="Ir al inicio">
+      <span class="simbolo-marca">∑</span><span>ÁLGEBRA <b>PARA TODOS</b></span>
+    </a>
+    <nav class="navegacion">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#temas">Temas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-tema">
+      <div class="contenedor hero-grid">
+        <div>
+          <span class="etiqueta-tema">TEMA 3</span>
+          <h1>Programación <span>lineal</span></h1>
+          <p>Aprende a tomar la mejor decisión cuando los recursos son limitados.</p>
+          <div class="chips"><span>Función objetivo</span><span>Restricciones</span><span>Optimización</span></div>
+        </div>
+        <div class="hero-simbolo" aria-hidden="true">≤</div>
+      </div>
+    </section>
+
+    <nav class="indice-tema" aria-label="Contenido del tema">
+      <div class="contenedor">
+        <a href="#introduccion">Introducción</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#optimizacion">Optimización</a>
+        <a href="#elementos">Elementos</a>
+        <a href="#modelo">Modelo</a>
+        <a href="#wyndor">Wyndor</a>
+        <a href="#final">Modelo final</a>
+        <a href="#grafica">Gráfica</a>
+        <a href="#extra">Saber más</a>
+        <a href="#juego">Juego</a>
+      </div>
+    </nav>
+
+    <section class="bloque" id="introduccion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">1</span><h2>Introducción a la programación lineal</h2></div>
+        <p class="texto">La <strong>programación lineal</strong> es una técnica matemática que busca el <strong>máximo o mínimo</strong> de una función lineal sujeta a restricciones también lineales. Aquí «programación» significa <i>planificación</i>.</p>
+        <h3 class="subtitulo">🎯 Objetivos de aprendizaje</h3>
+        <ul class="lista">
+          <li>Identificar variables, función objetivo y restricciones.</li>
+          <li>Convertir un problema escrito en un modelo algebraico.</li>
+          <li>Reconocer la región factible y la solución óptima.</li>
+        </ul>
+        <h3 class="subtitulo">¿Para qué sirve?</h3>
+        <div class="grid-4">
+          <div class="tarjeta-info"><div class="icono-info">🏭</div><h3>Producción</h3><p>Decidir cuánto fabricar de cada producto.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">💰</div><h3>Economía</h3><p>Aumentar ganancias o reducir costos.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">📦</div><h3>Recursos</h3><p>Repartir horas, dinero y materiales.</p></div>
+          <div class="tarjeta-info"><div class="icono-info">⚡</div><h3>Rendimiento</h3><p>Lograr más con lo que se tiene.</p></div>
+        </div>
+        <p class="conclusion"><b>Toma de decisiones:</b> reemplaza la prueba y error por un criterio claro y verificable para comparar alternativas.</p>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="funciones">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">2</span><h2>Funciones lineales</h2></div>
+        <p class="texto">En programación lineal, una función lineal tiene variables de <b>primer grado</b>: no aparecen potencias como x², productos como xy ni raíces de las variables.</p>
+        <div class="formula-caja centrada">f(x<sub>1</sub>, …, x<sub>n</sub>) = c<sub>1</sub>x<sub>1</sub> + c<sub>2</sub>x<sub>2</sub> + ⋯ + c<sub>n</sub>x<sub>n</sub> + d</div>
+        <p class="texto">Los <b>coeficientes</b> c<sub>i</sub> multiplican a las variables x<sub>i</sub>; <b>d</b> es el término independiente. (En álgebra, una función con d ≠ 0 se llama más precisamente <i>afín</i>.)</p>
+        <article class="ejemplo">
+          <header class="ejemplo-cab"><span>EJEMPLO</span><h3>f(x, y) = 5x − 3y + 2</h3></header>
+          <ol class="pasos">
+            <li><strong>Variables:</strong> x e y, ambas de grado 1.</li>
+            <li><strong>Coeficientes:</strong> 5 y −3. <strong>Término independiente:</strong> 2.</li>
+            <li><strong>Evaluamos en (4, 1):</strong><br>f(4, 1) = 5(4) − 3(1) + 2 = <b>19</b></li>
+            <li><strong>Interpretación:</strong> al subir x en 1, f aumenta 5; al subir y en 1, f disminuye 3.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque" id="optimizacion">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">3</span><h2>Optimización</h2></div>
+        <p class="texto">Optimizar es hallar la mejor solución posible según un criterio, respetando las condiciones del problema.</p>
+        <div class="grid-2">
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">MAXIMIZACIÓN · GANANCIAS</span>
+            <div class="formula-caja">Max G = 40x + 30y</div>
+            <p>Una panadería gana Bs 40 por caja de tortas (x) y Bs 30 por caja de galletas (y). Busca la mayor ganancia que permitan su horno y su personal.</p>
+          </article>
+          <article class="tarjeta-formula">
+            <span class="mini-etiqueta">MINIMIZACIÓN · COSTOS</span>
+            <div class="formula-caja">Min C = 8x + 5y</div>
+            <p>Un comedor combina dos alimentos que cuestan Bs 8 (x) y Bs 5 (y) por porción. Busca el menor costo que cumpla los nutrientes mínimos.</p>
+          </article>
+        </div>
+        <p class="conclusion"><b>Otros ejemplos reales:</b> rutas de reparto con menor costo, turnos de personal y mezclas de combustibles.</p>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="elementos">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">4</span><h2>Elementos de la programación lineal</h2></div>
+        <div class="grid-4">
+          <div class="tarjeta-concepto"><h3>Variables de decisión</h3><p>Cantidades que debemos determinar.</p></div>
+          <div class="tarjeta-concepto"><h3>Función objetivo</h3><p>Expresión que se maximiza o minimiza.</p></div>
+          <div class="tarjeta-concepto"><h3>Restricciones</h3><p>Límites o requisitos, escritos con ≤, ≥ o =.</p></div>
+          <div class="tarjeta-concepto"><h3>No negatividad</h3><p>x ≥ 0: no se fabrican cantidades negativas.</p></div>
+          <div class="tarjeta-concepto"><h3>Solución factible</h3><p>Valores que cumplen todas las restricciones.</p></div>
+          <div class="tarjeta-concepto"><h3>Región factible</h3><p>Conjunto de todas las soluciones factibles.</p></div>
+          <div class="tarjeta-concepto"><h3>Solución óptima</h3><p>La solución factible con el mejor valor objetivo.</p></div>
+          <div class="tarjeta-concepto"><h3>Vértices</h3><p>Puntos extremos o «esquinas» de la región factible.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="modelo">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">5</span><h2>Modelo matemático</h2></div>
+        <ol class="flujo">
+          <li><b>1. Variables</b>¿Qué debo decidir?</li>
+          <li><b>2. Objetivo</b>¿Maximizo o minimizo?</li>
+          <li><b>3. Restricciones</b>¿Qué me limita?</li>
+          <li><b>4. No negatividad</b>¿Qué valores tienen sentido?</li>
+        </ol>
+       
+<!-- ===== 6. EJEMPLO PRÁCTICO: WYNDOR GLASS CO. ===== -->
+<section class="bloque claro" id="wyndor">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <span class="num-bloque">6</span>
+      <h2>Ejemplo práctico: Wyndor Glass Co.</h2>
+    </div>
+
+    <p class="texto">
+      La empresa Wyndor Glass Co. fabrica puertas y ventanas utilizando
+      tres plantas de producción. Cada planta dispone de una cantidad
+      limitada de horas de trabajo. El objetivo es determinar cuántas
+      unidades de cada producto se deben fabricar para obtener la
+      máxima ganancia.
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Planta</th>
+            <th>Puertas</th>
+            <th>Ventanas</th>
+            <th>Disponibilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1 hora</td><td>0 horas</td><td>4 horas</td></tr>
+          <tr><td>2</td><td>0 horas</td><td>2 horas</td><td>12 horas</td></tr>
+          <tr><td>3</td><td>3 horas</td><td>2 horas</td><td>18 horas</td></tr>
+          <tr><td><b>Ganancia</b></td><td>$300</td><td>$500</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subtitulo">6.1. Definición de variables</h3>
+    <ul class="pasos">
+      <li><strong>X₁:</strong> cantidad de puertas que se producirán.</li>
+      <li><strong>X₂:</strong> cantidad de ventanas que se producirán.</li>
+    </ul>
+
+    <h3 class="subtitulo">6.2. Función objetivo</h3>
+    <p class="texto">
+      La función objetivo representa las ganancias que obtiene la empresa
+      por la fabricación de sus productos.
+    </p>
+    <div class="modelo-final">
+      <small>MAXIMIZAR LAS GANANCIAS</small>
+      Z = 300X₁ + 500X₂
+    </div>
+
+    <h3 class="subtitulo">6.3. Construcción de las restricciones</h3>
+    <ol class="pasos separado">
+      <li>
+        <strong>Restricción de la planta 1:</strong><br>
+        Cada puerta utiliza 1 hora y hay 4 horas disponibles.
+        <br><b>X₁ ≤ 4</b>
+      </li>
+      <li>
+        <strong>Restricción de la planta 2:</strong><br>
+        Cada ventana utiliza 2 horas y hay 12 horas disponibles.
+        <br><b>2X₂ ≤ 12</b>
+      </li>
+      <li>
+        <strong>Restricción de la planta 3:</strong><br>
+        Cada puerta utiliza 3 horas y cada ventana 2 horas.
+        La disponibilidad es de 18 horas.
+        <br><b>3X₁ + 2X₂ ≤ 18</b>
+      </li>
+      <li>
+        <strong>Restricciones de no negatividad:</strong><br>
+        Las cantidades producidas no pueden ser negativas.
+        <br><b>X₁ ≥ 0, X₂ ≥ 0</b>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 7. MODELO Y RESOLUCIÓN MATEMÁTICA ===== -->
+<section class="bloque" id="final">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <span class="num-bloque">7</span>
+      <h2>Resolución del modelo matemático</h2>
+    </div>
+
+    <h3 class="subtitulo">7.1. Modelo algebraico final</h3>
+
+    <div class="modelo-final">
+      <small>FUNCIÓN OBJETIVO</small>
+      MAX Z = 300X₁ + 500X₂
+
+      <small>SUJETO A LAS SIGUIENTES RESTRICCIONES</small>
+      X₁ ≤ 4<br>
+      2X₂ ≤ 12<br>
+      3X₁ + 2X₂ ≤ 18<br>
+      X₁ ≥ 0, X₂ ≥ 0
+    </div>
+
+    <h3 class="subtitulo">7.2. Cálculo de puntos para graficar las restricciones</h3>
+    <p class="texto">
+      Para representar cada restricción en el plano cartesiano,
+      primero convertimos las desigualdades en igualdades.
+      Después calculamos dos puntos que permitan trazar cada recta.
+    </p>
+
+    <article class="ejemplo">
+      <header class="ejemplo-cab">
+        <span>RESTRICCIÓN 1</span>
+        <h3>X₁ ≤ 4</h3>
+      </header>
+      <p>La igualdad correspondiente es:</p>
+      <p><b>X₁ = 4</b></p>
+      <p>Esta restricción representa una recta vertical que pasa por X₁ = 4.</p>
+      <p><b>Puntos de referencia:</b></p>
+      <ul class="pasos">
+        <li>P₁ = (4, 0)</li>
+        <li>P₂ = (4, 6)</li>
+      </ul>
+    </article>
+
+    <article class="ejemplo">
+      <header class="ejemplo-cab">
+        <span>RESTRICCIÓN 2</span>
+        <h3>2X₂ ≤ 12</h3>
+      </header>
+      <p>Convertimos la desigualdad en igualdad:</p>
+      <p>2X₂ = 12</p>
+      <p>Despejamos X₂:</p>
+      <p>X₂ = 12 / 2</p>
+      <p><b>X₂ = 6</b></p>
+      <p>Es una recta horizontal que pasa por X₂ = 6.</p>
+      <p><b>Puntos de referencia:</b></p>
+      <ul class="pasos">
+        <li>P₁ = (0, 6)</li>
+        <li>P₂ = (4, 6)</li>
+      </ul>
+    </article>
+
+    <article class="ejemplo">
+      <header class="ejemplo-cab">
+        <span>RESTRICCIÓN 3</span>
+        <h3>3X₁ + 2X₂ ≤ 18</h3>
+      </header>
+
+      <p><b>Primer punto: cuando X₁ = 0</b></p>
+      <p>3(0) + 2X₂ = 18</p>
+      <p>2X₂ = 18</p>
+      <p>X₂ = 18 / 2</p>
+      <p><b>X₂ = 9</b></p>
+      <p>Obtenemos el punto: <b>P₁ = (0, 9)</b></p>
+
+      <p><b>Segundo punto: cuando X₂ = 0</b></p>
+      <p>3X₁ + 2(0) = 18</p>
+      <p>3X₁ = 18</p>
+      <p>X₁ = 18 / 3</p>
+      <p><b>X₁ = 6</b></p>
+      <p>Obtenemos el punto: <b>P₂ = (6, 0)</b></p>
+    </article>
+
+    <h3 class="subtitulo">7.3. Cálculo de los vértices de la región factible</h3>
+    <p class="texto">
+      Los vértices son los puntos donde se intersectan las rectas
+      que representan las restricciones. Para encontrarlos,
+      resolvemos sistemas de ecuaciones.
+    </p>
+
+    <article class="ejemplo">
+      <header class="ejemplo-cab">
+        <span>INTERSECCIÓN 1</span>
+        <h3>R₂ con R₃</h3>
+      </header>
+
+      <p>Tomamos las ecuaciones:</p>
+      <p>2X₂ = 12</p>
+      <p>3X₁ + 2X₂ = 18</p>
+
+      <p><b>Paso 1. Despejamos la primera ecuación:</b></p>
+      <p>X₂ = 6</p>
+
+      <p><b>Paso 2. Sustituimos en la segunda:</b></p>
+      <p>3X₁ + 2(6) = 18</p>
+      <p>3X₁ + 12 = 18</p>
+      <p>3X₁ = 18 - 12</p>
+      <p>3X₁ = 6</p>
+      <p><b>X₁ = 2</b></p>
+
+      <p><b>Vértice obtenido: V₃ = (2, 6)</b></p>
+    </article>
+
+    <article class="ejemplo">
+      <header class="ejemplo-cab">
+        <span>INTERSECCIÓN 2</span>
+        <h3>R₁ con R₃</h3>
+      </header>
+
+      <p>Tomamos las ecuaciones:</p>
+      <p>X₁ = 4</p>
+      <p>3X₁ + 2X₂ = 18</p>
+
+      <p><b>Paso 1. Sustituimos X₁ = 4:</b></p>
+      <p>3(4) + 2X₂ = 18</p>
+      <p>12 + 2X₂ = 18</p>
+      <p>2X₂ = 18 - 12</p>
+      <p>2X₂ = 6</p>
+      <p><b>X₂ = 3</b></p>
+
+      <p><b>Vértice obtenido: V₄ = (4, 3)</b></p>
+    </article>
+
+    <h3 class="subtitulo">7.4. Identificación de los vértices factibles</h3>
+    <p class="texto">
+      Considerando las restricciones y sus intersecciones,
+      obtenemos cinco vértices que delimitan la región factible:
+    </p>
+
+    <ul class="pasos">
+      <li>V₁ = (0, 0)</li>
+      <li>V₂ = (0, 6)</li>
+      <li>V₃ = (2, 6)</li>
+      <li>V₄ = (4, 3)</li>
+      <li>V₅ = (4, 0)</li>
+    </ul>
+
+    <h3 class="subtitulo">7.5. Evaluación de la función objetivo</h3>
+    <p class="texto">
+      Sustituimos las coordenadas de cada vértice en la función objetivo:
+      Z = 300X₁ + 500X₂.
+      El resultado más alto será la ganancia máxima.
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Vértice</th>
+            <th>X₁</th>
+            <th>X₂</th>
+            <th>Operación</th>
+            <th>Ganancia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>V₁</td><td>0</td><td>0</td>
+            <td>300(0) + 500(0)</td><td>$0</td>
+          </tr>
+          <tr>
+            <td>V₂</td><td>0</td><td>6</td>
+            <td>300(0) + 500(6)</td><td>$3.000</td>
+          </tr>
+          <tr class="fila-optima">
+            <td><b>V₃ ★</b></td><td><b>2</b></td><td><b>6</b></td>
+            <td><b>300(2) + 500(6)</b></td>
+            <td><b>$3.600</b></td>
+          </tr>
+          <tr>
+            <td>V₄</td><td>4</td><td>3</td>
+            <td>300(4) + 500(3)</td><td>$2.700</td>
+          </tr>
+          <tr>
+            <td>V₅</td><td>4</td><td>0</td>
+            <td>300(4) + 500(0)</td><td>$1.200</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subtitulo">7.6. Solución óptima</h3>
+    <div class="modelo-final">
+      <small>RESULTADO MÁXIMO</small>
+      Z = $3.600
+      <small>PRODUCCIÓN ÓPTIMA</small>
+      X₁ = 2 puertas<br>
+      X₂ = 6 ventanas
+    </div>
+
+    <p class="conclusion">
+      <b>Interpretación:</b> La empresa debe fabricar 2 puertas y
+      6 ventanas para obtener una ganancia máxima de $3.600.
+      Con esta producción se utilizan las 12 horas disponibles
+      de la planta 2 y las 18 horas de la planta 3.
+      En la planta 1 se utilizan 2 de las 4 horas disponibles,
+      por lo que quedan 2 horas sin utilizar.
+    </p>
+  </div>
+</section>
+
+<!-- ===== 8. REPRESENTACIÓN GRÁFICA ===== -->
+<section class="bloque claro" id="grafica">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <span class="num-bloque">8</span>
+      <h2>Representación gráfica de la región factible</h2>
+    </div>
+
+    <p class="texto">
+      La gráfica permite visualizar las restricciones, la región
+      factible y los vértices evaluados para encontrar la solución
+      óptima del problema.
+    </p>
+
+    <figure class="contenedor-grafico">
+       <img
+        src="Gemini_Generated_Image_183v2x183v2x183v.jpeg"
+        alt="Gráfica de las restricciones y región factible del modelo Wyndor Glass Co."
+        class="imagen-grafico"
+      >
+      <figcaption>
+        Figura 1. Representación gráfica de la región factible
+        y el punto óptimo (2, 6).
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+    <section class="bloque" id="extra">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">9</span><h2>Conceptos complementarios</h2></div>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th></th><th>Función objetivo</th><th>Restricciones</th></tr></thead>
+            <tbody>
+              <tr><td><b>Qué expresa</b></td><td>La meta</td><td>Los límites</td></tr>
+              <tr><td><b>Forma</b></td><td>Max o Min Z = …</td><td>Desigualdades o igualdades</td></tr>
+              <tr><td><b>Cantidad</b></td><td>Una en este curso</td><td>Una o varias</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="subtitulo">Factible no significa óptima</h3>
+        <p class="texto">En Wyndor, (1, 2) es factible pero gana solo $1 300. (4, 6) no es factible: la planta 3 necesitaría 24 horas.</p>
+        <div class="grid-3">
+          <div class="dato"><h3>📍 Puntos extremos</h3><p>Si existe un óptimo y la región tiene vértices, al menos un vértice es óptimo. Por eso basta revisarlos.</p></div>
+          <div class="dato dato-alerta"><h3>🚫 Sin solución factible</h3><p>Ocurre cuando las restricciones se contradicen: x + y ≤ 2 y a la vez x + y ≥ 5.</p></div>
+          <div class="dato"><h3>♾️ Casos especiales</h3><p>Puede haber infinitas soluciones óptimas (un lado completo) o un objetivo no acotado, sin máximo o mínimo finito.</p></div>
+          <div class="dato"><h3>✅ Ventajas</h3><p>Ordena el problema, usa mejor los recursos y permite resolver modelos grandes con software.</p></div>
+          <div class="dato"><h3>⚠️ Limitaciones</h3><p>Supone proporcionalidad, aditividad, datos conocidos y variables divisibles. Si deben ser enteras, se usa programación entera.</p></div>
+          <div class="dato"><h3>🌍 Aplicaciones</h3><p>Transporte, agricultura, dietas, finanzas, energía y planificación de personal.</p></div>
+        </div>
+        <p class="conclusion"><b>Dato:</b> George Dantzig desarrolló en 1947 el método <i>símplex</i>, que recorre vértices para resolver problemas con muchas variables.</p>
+      </div>
+    </section>
+
+    <section class="bloque claro" id="juego">
+      <div class="contenedor">
+        <div class="titulo-bloque"><span class="num-bloque">10</span><h2>Juego interactivo</h2></div>
+        <div class="juego">
+          <div class="juego-inicio" data-j="inicio">
+            <h3>10 preguntas sobre programación lineal y Wyndor</h3>
+            <p>Recibirás una explicación después de cada respuesta.</p>
+            <button type="button" class="btn-juego" data-j="iniciar">INICIAR</button>
+          </div>
+          <div data-j="partida" hidden>
+            <small data-j="contador"></small>
+            <div class="barra-progreso"><div data-j="barra"></div></div>
+            <h3 data-j="pregunta"></h3>
+            <div class="juego-opciones" data-j="opciones"></div>
+            <p class="juego-retro" data-j="retro" aria-live="polite"></p>
+            <button type="button" class="btn-juego" data-j="siguiente" hidden>Siguiente</button>
+          </div>
+          <div class="juego-final" data-j="final" hidden>
+            <h3>Tu puntuación final</h3>
+            <p class="puntaje" data-j="puntaje"></p>
+            <p data-j="mensaje"></p>
+            <button type="button" class="btn-juego" data-j="repetir">Volver a jugar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-tema">ÁLGEBRA PARA TODOS</footer>
+
+  <script>
+  window.PREGUNTAS = [
+    ["¿Qué busca la programación lineal?", ["Maximizar o minimizar una función lineal con restricciones", "Resolver solo ecuaciones cuadráticas", "Escribir programas de computadora", "Medir errores de redondeo"], "Optimiza un objetivo respetando límites."],
+    ["¿Cuál es una función lineal?", ["f(x,y) = 5x − 3y + 2", "f(x,y) = x² + y", "f(x,y) = xy", "f(x,y) = √x + y"], "Sus variables son de primer grado y no se multiplican entre sí."],
+    ["¿Qué representan las variables de decisión?", ["Las cantidades que se deben determinar", "Los recursos disponibles", "La ganancia máxima ya conocida", "Los coeficientes fijos"], "Son lo que se decide."],
+    ["En Wyndor, ¿qué representa X₂?", ["La cantidad de ventanas", "La cantidad de puertas", "Las horas de la planta 2", "La ganancia total"], "X₁ son puertas y X₂ ventanas."],
+    ["¿Cuál es la función objetivo de Wyndor?", ["Max Z = 300X₁ + 500X₂", "Min Z = 300X₁ + 500X₂", "Max Z = 500X₁ + 300X₂", "Max Z = 3X₁ + 2X₂"], "Puerta: $300. Ventana: $500."],
+    ["¿Qué restricción corresponde a la planta 3?", ["3X₁ + 2X₂ ≤ 18", "3X₁ + 2X₂ ≥ 18", "2X₁ + 3X₂ ≤ 18", "X₁ ≤ 4"], "3 h por puerta, 2 h por ventana y 18 h disponibles."],
+    ["¿Qué es la región factible?", ["El conjunto de soluciones que cumplen todas las restricciones", "Solo el punto de mayor ganancia", "Los puntos que violan una restricción", "El eje horizontal"], "Reúne todas las soluciones permitidas."],
+    ["¿Es factible producir 4 puertas y 6 ventanas?", ["No, la planta 3 necesitaría 24 horas", "Sí, cumple todo", "No, la planta 1 necesitaría 6 horas", "Sí, y además es óptima"], "3(4) + 2(6) = 24 > 18."],
+    ["¿Cuál es la solución óptima de Wyndor?", ["2 puertas y 6 ventanas", "4 puertas y 3 ventanas", "0 puertas y 6 ventanas", "4 puertas y 6 ventanas"], "Z = 300(2) + 500(6) = $3 600."],
+    ["Si x ≤ 2 y también x ≥ 5, el problema:", ["No tiene solución factible", "Tiene una única solución", "Tiene infinitas soluciones", "Tiene su óptimo en x = 3.5"], "Ningún número cumple ambas condiciones."]
+  ];
+  </script>
+  <script src="juego.js"></script>
+</body>
+</html>
